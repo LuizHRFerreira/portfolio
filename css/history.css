@@ -58,17 +58,22 @@
 @media (max-width: 900px){
     .history{
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 18px;
+        padding: 56px 5%;
     }
 
     .history-title{
-        font-size: 26px;
+        font-size: 34px;
+    }
+
+    .history-content{
+        font-size: 17px;
     }
 
     .history-stats{
-        gap: 16px;
-        margin-top: 2vh;
-        padding-top: 3vh;
+        gap: 14px;
+        margin-top: 14px;
+        padding-top: 24px;
     }
 
     .history-number{

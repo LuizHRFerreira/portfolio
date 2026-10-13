@@ -13,7 +13,7 @@
         <link rel="stylesheet" href="css/fade.css">
         <script src="js/fade.js"></script>
         <script src="js/nav.js" defer></script>
-        <script src="js/tabs.js" defer></script>
+        <script src="js/projects.js" defer></script>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
@@ -30,9 +30,11 @@
 
         <header class="topbar">
             <a class="topbar-name" href="#inicio">Luiz Ferreira</a>
-            <nav class="topbar-links" aria-label="Seções da página">
+            <button class="topbar-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+            <nav class="topbar-links" id="menu" aria-label="Seções da página">
                 <a href="#inicio">Início</a>
                 <a href="#sobre">Sobre mim</a>
+                <a href="#formacao">Formação</a>
                 <a href="#experiencia">Experiência</a>
                 <a href="#projetos">Projetos</a>
                 <a href="#contato">Contato</a>
@@ -42,9 +44,10 @@
 
         <main id="conteudo" tabindex="-1">
         <section class="title" id="inicio" aria-label="Início">
-            <div class="title-image fade-in">
+            <a class="title-image fade-in" href="https://www.linkedin.com/in/luiz-henrique-rabello-ferreira-3600752ba/" target="_blank" rel="noopener">
                 <img src="assets/Luiz.jpg" alt="Foto de Luiz Ferreira">
-            </div>
+                <span class="sr-only">Ver o LinkedIn de Luiz Ferreira (abre em nova aba)</span>
+            </a>
             <h1 class="title-text fade-in">
                 <span class="title-line"><span>Full-Stack</span></span>
                 <span class="title-line"><span>Developer<span class="title-dot">.</span></span></span>
@@ -83,23 +86,38 @@
         </section>
 
 
-        <section class="experience" id="experiencia" aria-label="Formação e experiência">
-            <h2 class="experience-header fade-in">Formação</h2>
-            <ul class="experience-list">
-                <li class="experience-item fade-in">
-                    <div>
-                        <p class="experience-company">Fatec São José dos Campos</p>
-                        <p class="experience-date"><span class="sr-only">Período: </span>2024 – Atual</p>
+        <section class="cards-block" id="formacao" aria-labelledby="formacao-titulo">
+            <h2 class="cards-title fade-in" id="formacao-titulo">Formação</h2>
+            <div class="cards-grid">
+                <article class="card fade-in">
+                    <div class="card-image">
+                        <img src="assets/formacao/fatec.jpg" alt="Prédio da Fatec São José dos Campos" loading="lazy">
                     </div>
-                    <p class="experience-role">Tecnologia em Banco de Dados, 6º semestre, com um projeto integrador por semestre.</p>
-                    <div class="experience-tags">
-                        <span class="sr-only">Áreas:</span>
-                        <span>Banco de Dados</span>
-                        <span>Graduação</span>
+                    <div class="card-content">
+                        <h3 class="card-title">Tecnólogo em Banco de Dados</h3>
+                        <p class="card-institution">Fatec São José dos Campos - Professor Jessen Vidal</p>
+                        <p class="card-period"><span class="sr-only">Período: </span>2024 - Atual</p>
+                        <p class="card-description">Curso superior de tecnologia, com um projeto integrador em equipe por semestre.</p>
                     </div>
-                </li>
-            </ul>
-            <h2 class="experience-header fade-in">Experiência</h2>
+                </article>
+                <!-- ETEC: dados copiados do site de referência; trocar pelos do Luiz antes de publicar -->
+                <article class="card fade-in">
+                    <div class="card-image">
+                        <img src="assets/formacao/etec.jpg" alt="Prédio da Etec" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Técnico em Desenvolvimento de Sistemas</h3>
+                        <p class="card-institution">Etec Ilza Nascimento Pintus</p>
+                        <p class="card-period"><span class="sr-only">Período: </span>2021 - 2022</p>
+                        <p class="card-description">Curso de nível técnico.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+
+        <section class="experience" id="experiencia" aria-labelledby="experiencia-titulo">
+            <h2 class="experience-header fade-in" id="experiencia-titulo">Experiência</h2>
             <ul class="experience-list">
                 <li class="experience-item fade-in">
                     <div>
@@ -129,36 +147,223 @@
         </section>
 
 
-        <!-- projetos: duas abas; os acadêmicos espelham o README.md, um bloco por semestre -->
-        <div id="projetos" role="region" aria-label="Projetos">
-            <div class="projects-tabs" role="tablist" aria-label="Tipo de projeto">
-                <button class="projects-tab" type="button" role="tab" id="aba-academicos" aria-controls="projetos-academicos" aria-selected="true">Acadêmicos</button>
-                <button class="projects-tab" type="button" role="tab" id="aba-profissionais" aria-controls="projetos-profissionais" aria-selected="false" tabindex="-1">Profissionais</button>
+        <!-- projetos: grade de cartões com filtro; os detalhes dos acadêmicos (espelho do README.md) abrem num painel -->
+        <section class="projects" id="projetos" aria-labelledby="projetos-titulo">
+            <div class="projects-header">
+                <h2 class="cards-title fade-in" id="projetos-titulo">Projetos</h2>
+                <p class="projects-description fade-in">Aqui estão alguns dos meus projetos profissionais e acadêmicos.</p>
             </div>
-
-            <div class="projects-panel active" id="projetos-academicos" role="tabpanel" aria-labelledby="aba-academicos">
-            <section class="project" id="projeto-1" aria-labelledby="projeto-1-titulo">
-                <div class="project-top">
-                    <figure class="project-photo fade-in">
+            <div class="projects-filters fade-in" role="group" aria-label="Filtrar projetos">
+                <button class="projects-filter" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+                <button class="projects-filter" type="button" data-filter="profissional" aria-pressed="false">Profissionais</button>
+                <button class="projects-filter" type="button" data-filter="academico" aria-pressed="false">Acadêmicos</button>
+            </div>
+            <div class="projects-grid">
+                <article class="card fade-in" data-category="profissional">
+                    <div class="card-image">
+                        <img src="assets/click-barber/capa.png" alt="Página inicial do Click Barber, com o título Gerencie sua barbearia como um profissional" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <p class="card-category">Pandô APPs</p>
+                        <h3 class="card-title">Click Barber</h3>
+                        <p class="card-description">O Click Barber é um sistema de agendamento digital para barbeiros, no qual participei do desenvolvimento na Pandô APPs. Nele é possível agendar horários, gerenciar serviços e barbeiros, manter clubes de assinatura para clientes, visualizar faturamento e realizar pagamentos online. O sistema também tem integração com o WhatsApp, para enviar lembretes de agendamento aos clientes.</p>
+                        <p class="card-tags"><span class="sr-only">Tecnologias: </span><span>Laravel</span><span>PHP</span><span>Blade</span><span>JavaScript</span></p>
+                        <div class="card-links">
+                            <a href="https://clickbarber.com.br/" target="_blank" rel="noopener">Acessar o site<span class="sr-only"> (abre em nova aba)</span></a>
+                        </div>
+                    </div>
+                </article>
+                <article class="card fade-in" data-category="profissional">
+                    <div class="card-image">
+                        <img src="assets/eumobi/capa.png" alt="Página inicial do EuMobi, com o título Gestão 360° para Imobiliárias de Elite" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <p class="card-category">Pandô APPs</p>
+                        <h3 class="card-title">EuMobi</h3>
+                        <p class="card-description">O EuMobi é um sistema de gestão imobiliária com inteligência artificial, no qual participei do desenvolvimento na Pandô APPs. A plataforma reúne CRM com Kanban visual, agentes de IA e sites institucionais, e automatiza vendas, locações, vistorias e jurídico. Trabalhei na integração com o Supabase, com novas tabelas e fluxos de dados.</p>
+                        <p class="card-tags"><span class="sr-only">Tecnologias: </span><span>Laravel</span><span>PHP</span><span>Blade</span><span>JavaScript</span><span>Supabase</span></p>
+                        <div class="card-links">
+                            <a href="https://eumobi.com.br/" target="_blank" rel="noopener">Acessar o site<span class="sr-only"> (abre em nova aba)</span></a>
+                        </div>
+                    </div>
+                </article>
+                <article class="card fade-in" data-category="profissional">
+                    <div class="card-image">
+                        <span class="card-placeholder">Super P</span>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-category">Pandô APPs</p>
+                        <h3 class="card-title">Super P</h3>
+                        <p class="card-description">Automação de documentos e correção de bugs.</p>
+                        <p class="card-tags"><span class="sr-only">Tecnologias: </span><span>Laravel</span><span>PHP</span><span>Blade</span><span>JavaScript</span></p>
+                    </div>
+                </article>
+                <article class="card fade-in" data-category="profissional">
+                    <div class="card-image">
+                        <span class="card-placeholder">CAF Sistemas</span>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-category">Pandô APPs</p>
+                        <h3 class="card-title">CAF Sistemas</h3>
+                        <p class="card-description">Automação de documentos e correção de bugs.</p>
+                        <p class="card-tags"><span class="sr-only">Tecnologias: </span><span>Laravel</span><span>PHP</span><span>Blade</span><span>JavaScript</span></p>
+                    </div>
+                </article>
+                <article class="card fade-in" data-category="academico">
+                    <div class="card-image">
                         <img src="assets/calculadora-cientifica/calculadora-cientifica-demo.gif" alt="Demonstração da Calculadora Científica no terminal, com o menu de operações" loading="lazy">
-                        <figcaption>Projeto 01 — visão geral</figcaption>
-                    </figure>
-                    <header class="project-head fade-in">
-                        <div class="project-number" aria-hidden="true">
-                            <span>01</span>
-                            <span>Projeto</span>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-category">1º Semestre • 1/2024 • Cliente: CADI</p>
+                        <h3 class="card-title">Calculadora Científica</h3>
+                        <p class="card-description">Aplicação em terminal desenvolvida para executar operações matemáticas, conversões numéricas e validações de entrada, evoluindo de VisualG para TypeScript ao longo das sprints.</p>
+                        <p class="card-tags"><span class="sr-only">Tecnologias: </span><span>TypeScript</span><span>Trello</span><span>VisualG</span><span>Git</span><span>GitHub</span><span>Discord</span></p>
+                        <div class="card-links">
+                            <button type="button" data-dialog="projeto-1">Detalhes</button>
+                            <a href="https://github.com/LuizHRFerreira/scientific-calculator" target="_blank" rel="noopener">GitHub<span class="sr-only"> (abre em nova aba)</span></a>
                         </div>
-                        <div>
-                            <p class="project-kicker">1º Semestre • 1/2024 • Cliente: CADI</p>
-                            <h2 class="project-name" id="projeto-1-titulo"><a href="https://github.com/LuizHRFerreira/scientific-calculator" target="_blank" rel="noopener">Calculadora Científica<span class="sr-only"> (abre em nova aba)</span></a></h2>
-                            <p class="project-lead">Aplicação em terminal desenvolvida para executar operações matemáticas, conversões numéricas e validações de entrada, evoluindo de VisualG para TypeScript ao longo das sprints.</p>
+                    </div>
+                </article>
+                <article class="card fade-in" data-category="academico">
+                    <div class="card-image">
+                        <img src="assets/pacer/pacer-tela-principal.png" alt="Tela de login do PACER Assessment System" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <p class="card-category">2º Semestre • 2/2024 • Cliente: CADI</p>
+                        <h3 class="card-title">PACER Assessment System</h3>
+                        <p class="card-description">Sistema desktop desenvolvido para apoiar a avaliação de integrantes de equipe com base em critérios definidos pelo administrador, incluindo autenticação, gestão de grupos, critérios e relatórios.</p>
+                        <p class="card-tags"><span class="sr-only">Tecnologias: </span><span>Java</span><span>MySQL</span><span>Figma</span><span>Git</span><span>GitHub</span><span>IntelliJ IDEA</span><span>Jira</span></p>
+                        <div class="card-links">
+                            <button type="button" data-dialog="projeto-2">Detalhes</button>
+                            <a href="https://github.com/LuizHRFerreira/pacer-assessment-system" target="_blank" rel="noopener">GitHub<span class="sr-only"> (abre em nova aba)</span></a>
                         </div>
-                    </header>
+                    </div>
+                </article>
+                <article class="card fade-in" data-category="academico">
+                    <div class="card-image">
+                        <img src="assets/pontual/pontual-capa.jpg" alt="Demonstração do Pontual, começando pela tela de login" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <p class="card-category">3º Semestre • 1/2025 • Cliente: Altave</p>
+                        <h3 class="card-title">Pontual - Sistema de Ponto</h3>
+                        <p class="card-description">Aplicação web desenvolvida para monitorar as horas trabalhadas de funcionários de empresas terceirizadas, com cadastros, relatórios e dashboards interativos.</p>
+                        <p class="card-tags"><span class="sr-only">Tecnologias: </span><span>Java</span><span>Figma</span><span>Git</span><span>GitHub</span><span>IntelliJ IDEA</span><span>PostgreSQL</span><span>Spring</span><span>Vue.js</span><span>Supabase</span><span>VS Code</span></p>
+                        <div class="card-links">
+                            <button type="button" data-dialog="projeto-3">Detalhes</button>
+                            <a href="https://github.com/LuizHRFerreira/point-system" target="_blank" rel="noopener">GitHub<span class="sr-only"> (abre em nova aba)</span></a>
+                        </div>
+                    </div>
+                </article>
+                <article class="card fade-in" data-category="academico">
+                    <div class="card-image">
+                        <img src="assets/trafegou/trafegou-dashboard-principal.png" alt="Dashboard principal do projeto Tráfegou" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <p class="card-category">4º Semestre • 2/2025 • Cliente: Prefeitura de São José dos Campos</p>
+                        <h3 class="card-title">Tráfegou - Monitoramento de Tráfego Inteligente</h3>
+                        <p class="card-description">Aplicação web full stack desenvolvida para monitorar indicadores de mobilidade urbana, classificar regiões por níveis de tráfego e apoiar a gestão de alertas e protocolos de ação.</p>
+                        <p class="card-tags"><span class="sr-only">Tecnologias: </span><span>Java</span><span>Spring</span><span>Oracle</span><span>Vue.js</span><span>TypeScript</span><span>Leaflet</span><span>Chart.js</span><span>Docker</span><span>GitHub</span><span>VS Code</span></p>
+                        <div class="card-links">
+                            <button type="button" data-dialog="projeto-4">Detalhes</button>
+                            <a href="https://github.com/LuizHRFerreira/traffic-monitoring-system" target="_blank" rel="noopener">GitHub<span class="sr-only"> (abre em nova aba)</span></a>
+                        </div>
+                    </div>
+                </article>
+                <article class="card fade-in" data-category="academico">
+                    <div class="card-image">
+                        <img src="assets/scar/scar-dashboard-principal.png" alt="Tela de login do SCAR" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <p class="card-category">5º Semestre • 1/2026 • Cliente: SIATT</p>
+                        <h3 class="card-title">SCAR - Sistema de Controle e Autonomia de Recursos</h3>
+                        <p class="card-description">Solução analítica desenvolvida para a SIATT, com Data Warehouse que integra dados de ERP e PLM para consolidar custos de materiais e horas técnicas por projeto e programa, apoiando o acompanhamento orçamentário e a tomada de decisão.</p>
+                        <p class="card-tags"><span class="sr-only">Tecnologias: </span><span>Python</span><span>Django</span><span>PostgreSQL</span><span>Vue.js</span><span>TypeScript</span><span>Docker</span><span>Git</span><span>GitHub</span><span>GitHub Actions</span><span>Figma</span><span>VS Code</span></p>
+                        <div class="card-links">
+                            <button type="button" data-dialog="projeto-5">Detalhes</button>
+                            <a href="https://github.com/LuizHRFerreira/strategic-cost-analytics" target="_blank" rel="noopener">GitHub<span class="sr-only"> (abre em nova aba)</span></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        </main>
+
+
+        <footer class="contact" id="contato" data-theme="dark" aria-labelledby="contato-titulo">
+            <div class="contact-main">
+                <div>
+                    <h2 class="contact-title fade-in" id="contato-titulo">Contato</h2>
+                    <p class="contact-text fade-in">Tem um projeto, uma vaga ou uma ideia? Vamos conversar.</p>
                 </div>
-                <a class="project-repo fade-in" href="https://github.com/LuizHRFerreira/scientific-calculator" target="_blank" rel="noopener">Ver repositório no GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a>
-                <details class="project-details fade-in">
-                    <summary>Detalhes do Projeto</summary>
-                    <div class="project-content">
+                <ul class="contact-links">
+                    <li class="fade-in">
+                        <a href="mailto:luixhferreira@gmail.com">
+                            <svg class="contact-icon contact-icon-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6.5 9 6.5 9-6.5"/></svg>
+                            <span class="sr-only">E-mail: </span>
+                            <span class="contact-value">luixhferreira@gmail.com</span>
+                            <span class="contact-arrow" aria-hidden="true">↗</span>
+                        </a>
+                    </li>
+                    <li class="fade-in">
+                        <a href="https://www.linkedin.com/in/luiz-henrique-rabello-ferreira-3600752ba/" target="_blank" rel="noopener">
+                            <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                            <span class="sr-only">LinkedIn: </span>
+                            <span class="contact-value">Luiz Henrique Rabello Ferreira</span>
+                            <span class="contact-arrow" aria-hidden="true">↗</span>
+                            <span class="sr-only"> (abre em nova aba)</span>
+                        </a>
+                    </li>
+                    <li class="fade-in">
+                        <a href="https://github.com/LuizHRFerreira" target="_blank" rel="noopener">
+                            <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                            <span class="sr-only">GitHub: </span>
+                            <span class="contact-value">LuizHRFerreira</span>
+                            <span class="contact-arrow" aria-hidden="true">↗</span>
+                            <span class="sr-only"> (abre em nova aba)</span>
+                        </a>
+                    </li>
+                    <li class="fade-in">
+                        <a href="https://gitlab.com/LuizHRFerreira" target="_blank" rel="noopener">
+                            <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"/></svg>
+                            <span class="sr-only">GitLab: </span>
+                            <span class="contact-value">LuizHRFerreira</span>
+                            <span class="contact-arrow" aria-hidden="true">↗</span>
+                            <span class="sr-only"> (abre em nova aba)</span>
+                        </a>
+                    </li>
+                    <li class="fade-in">
+                        <a href="https://www.instagram.com/louie.san/" target="_blank" rel="noopener">
+                            <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
+                            <span class="sr-only">Instagram: </span>
+                            <span class="contact-value">@louie.san</span>
+                            <span class="contact-arrow" aria-hidden="true">↗</span>
+                            <span class="sr-only"> (abre em nova aba)</span>
+                        </a>
+                    </li>
+                    <li class="fade-in">
+                        <a href="https://x.com/SeathSan" target="_blank" rel="noopener">
+                            <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+                            <span class="sr-only">X: </span>
+                            <span class="contact-value">@SeathSan</span>
+                            <span class="contact-arrow" aria-hidden="true">↗</span>
+                            <span class="sr-only"> (abre em nova aba)</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <p class="contact-legal fade-in">© 2026 Luiz Henrique Rabello Ferreira · Fatec São José dos Campos</p>
+        </footer>
+
+        <!-- detalhes dos projetos acadêmicos -->
+        <dialog class="project-dialog" id="projeto-1" aria-labelledby="projeto-1-titulo">
+            <div class="project-dialog-top">
+                <p class="project-kicker">1º Semestre • 1/2024 • Cliente: CADI</p>
+                <button class="project-dialog-close" type="button" aria-label="Fechar">×</button>
+            </div>
+            <div class="project-content">
+                <h2 class="project-name" id="projeto-1-titulo">Calculadora Científica</h2>
+                <p class="project-lead">Aplicação em terminal desenvolvida para executar operações matemáticas, conversões numéricas e validações de entrada, evoluindo de VisualG para TypeScript ao longo das sprints.</p>
                 <h3 class="project-section">Introdução</h3>
                 <p>
                 No primeiro semestre de 2024, desenvolvemos o projeto <b>Calculadora Científica</b>, uma aplicação em terminal criada para executar operações matemáticas, conversões entre bases numéricas e outros cálculos complementares. O projeto foi desenvolvido em contexto acadêmico, com foco no aprendizado prático de programação e organização de software, atendendo a um <b>cliente interno</b>, o CADI (Centro de Aprendizagem em Desenvolvimento e Integração) da Fatec São José dos Campos.
@@ -169,8 +374,16 @@
                 <p>
                 O projeto foi desenvolvido pela equipe <a href="https://github.com/Steam-Ducks" target="_blank" rel="noopener"><b>Steam Ducks</b><span class="sr-only"> (abre em nova aba)</span></a>, formada por nove integrantes (Alexander Silva, Carlos Daniel, Isabelly Sousa, Lucas Acosta, Matheus Barbosa, Rafaella Cruz, Samuel Prado, Theo da Rosa e eu) e organizada segundo o Scrum. Meu papel na equipe foi o de <b>desenvolvedor</b>.
                 </p>
-                <div class="project-figure">
-                <img loading="lazy" src="assets/calculadora-cientifica/tecnologias.png" alt="Tecnologias utilizadas no projeto: TypeScript, Trello, VisualG, Git, GitHub e Discord">
+                <div class="project-tech">
+                    <h4 class="project-tech-title">Tecnologias utilizadas</h4>
+                    <ul class="project-tech-list">
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></svg>TypeScript</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.147 0H2.853A2.86 2.86 0 000 2.853v18.294A2.86 2.86 0 002.853 24h18.294A2.86 2.86 0 0024 21.147V2.853A2.86 2.86 0 0021.147 0zM10.34 17.287a.953.953 0 01-.953.953h-4a.954.954 0 01-.954-.953V5.38a.953.953 0 01.954-.953h4a.954.954 0 01.953.953zm9.233-5.467a.944.944 0 01-.953.947h-4a.947.947 0 01-.953-.947V5.38a.953.953 0 01.953-.953h4a.954.954 0 01.953.953z"/></svg>Trello</li>
+                    <li><svg class="tech-icon tech-icon-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="m7 10 3 2.5L7 15M12.5 15H17"/></svg>VisualG</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.18.387-.316.605-.406V8.835c-.217-.091-.424-.222-.6-.401-.545-.545-.676-1.342-.396-2.009L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187"/></svg>Git</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord</li>
+                    </ul>
                 </div>
                 <h3 class="project-section">Contribuições</h3>
                 <p>
@@ -267,33 +480,17 @@
                 Essa experiência contribuiu para desenvolver uma primeira noção de <strong>qualidade e disciplina no desenvolvimento</strong>. Comecei a entender que escrever código é também estabelecer padrões que facilitem sua leitura, manutenção e evolução.
                 </p>
                 </details>
-            
-                    </div>
-                </details>
-            </section>
+            </div>
+        </dialog>
 
-            <section class="project" id="projeto-2" aria-labelledby="projeto-2-titulo">
-                <div class="project-top">
-                    <figure class="project-photo fade-in">
-                        <img src="assets/pacer/pacer-tela-principal.png" alt="Tela de login do PACER Assessment System" loading="lazy">
-                        <figcaption>Projeto 02 — visão geral</figcaption>
-                    </figure>
-                    <header class="project-head fade-in">
-                        <div class="project-number" aria-hidden="true">
-                            <span>02</span>
-                            <span>Projeto</span>
-                        </div>
-                        <div>
-                            <p class="project-kicker">2º Semestre • 2/2024 • Cliente: CADI</p>
-                            <h2 class="project-name" id="projeto-2-titulo"><a href="https://github.com/LuizHRFerreira/pacer-assessment-system" target="_blank" rel="noopener">PACER Assessment System<span class="sr-only"> (abre em nova aba)</span></a></h2>
-                            <p class="project-lead">Sistema desktop desenvolvido para apoiar a avaliação de integrantes de equipe com base em critérios definidos pelo administrador, incluindo autenticação, gestão de grupos, critérios e relatórios.</p>
-                        </div>
-                    </header>
-                </div>
-                <a class="project-repo fade-in" href="https://github.com/LuizHRFerreira/pacer-assessment-system" target="_blank" rel="noopener">Ver repositório no GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a>
-                <details class="project-details fade-in">
-                    <summary>Detalhes do Projeto</summary>
-                    <div class="project-content">
+        <dialog class="project-dialog" id="projeto-2" aria-labelledby="projeto-2-titulo">
+            <div class="project-dialog-top">
+                <p class="project-kicker">2º Semestre • 2/2024 • Cliente: CADI</p>
+                <button class="project-dialog-close" type="button" aria-label="Fechar">×</button>
+            </div>
+            <div class="project-content">
+                <h2 class="project-name" id="projeto-2-titulo">PACER Assessment System</h2>
+                <p class="project-lead">Sistema desktop desenvolvido para apoiar a avaliação de integrantes de equipe com base em critérios definidos pelo administrador, incluindo autenticação, gestão de grupos, critérios e relatórios.</p>
                 <h3 class="project-section">Introdução</h3>
                 <p>
                 No segundo semestre de 2024, desenvolvemos o <b>PACER Assessment System</b>, um sistema desktop criado para permitir a avaliação de integrantes de grupo com base em critérios previamente definidos. O projeto foi construído em contexto acadêmico, novamente tendo o CADI como cliente interno, e tinha como objetivo tornar o processo de avaliação entre os integrantes das equipes de API mais estruturado e transparente.
@@ -304,8 +501,17 @@
                 <p>
                 A equipe <a href="https://github.com/Steam-Ducks" target="_blank" rel="noopener"><b>Steam Ducks</b><span class="sr-only"> (abre em nova aba)</span></a> contou com nove integrantes neste semestre (Alexander Silva, Carlos Daniel, Isabelly Sousa, Lucas Acosta, Matheus Barbosa, Rafaella Cruz, Samuel Prado, Theo da Rosa e eu), organizados segundo o Scrum. Meu papel na equipe foi o de <b>Product Owner</b>.
                 </p>
-                <div class="project-figure">
-                <img loading="lazy" src="assets/pacer/tecnologias.png" alt="Tecnologias utilizadas no projeto: Java, MySQL, Figma, Git, GitHub, IntelliJ IDEA e Jira">
+                <div class="project-tech">
+                    <h4 class="project-tech-title">Tecnologias utilizadas</h4>
+                    <ul class="project-tech-list">
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.851 18.56s-.917.534.653.714c1.902.218 2.874.187 4.969-.211 0 0 .552.346 1.321.646-4.699 2.013-10.633-.118-6.943-1.149M8.276 15.933s-1.028.761.542.924c2.032.209 3.636.227 6.413-.308 0 0 .384.389.987.602-5.679 1.661-12.007.13-7.942-1.218M13.116 11.475c1.158 1.333-.304 2.533-.304 2.533s2.939-1.518 1.589-3.418c-1.261-1.772-2.228-2.652 3.007-5.688 0-.001-8.216 2.051-4.292 6.573M19.33 20.504s.679.559-.747.991c-2.712.822-11.288 1.069-13.669.033-.856-.373.75-.89 1.254-.998.527-.114.828-.093.828-.093-.953-.671-6.156 1.317-2.643 1.887 9.58 1.553 17.462-.7 14.977-1.82M9.292 13.21s-4.362 1.036-1.544 1.412c1.189.159 3.561.123 5.77-.062 1.806-.152 3.618-.477 3.618-.477s-.637.272-1.098.587c-4.429 1.165-12.986.623-10.522-.568 2.082-1.006 3.776-.892 3.776-.892M17.116 17.584c4.503-2.34 2.421-4.589.968-4.285-.355.074-.515.138-.515.138s.132-.207.385-.297c2.875-1.011 5.086 2.981-.928 4.562 0-.001.07-.062.09-.118M14.401 0s2.494 2.494-2.365 6.33c-3.896 3.077-.888 4.832-.001 6.836-2.274-2.053-3.943-3.858-2.824-5.539 1.644-2.469 6.197-3.665 5.19-7.627M9.734 23.924c4.322.277 10.959-.153 11.116-2.198 0 0-.302.775-3.572 1.391-3.688.694-8.239.613-10.937.168 0-.001.553.457 3.393.639"/></svg>Java</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.405 5.501c-.115 0-.193.014-.274.033v.013h.014c.054.104.146.18.214.273.054.107.1.214.154.32l.014-.015c.094-.066.14-.172.14-.333-.04-.047-.046-.094-.08-.14-.04-.067-.126-.1-.18-.153zM5.77 18.695h-.927a50.854 50.854 0 00-.27-4.41h-.008l-1.41 4.41H2.45l-1.4-4.41h-.01a72.892 72.892 0 00-.195 4.41H0c.055-1.966.192-3.81.41-5.53h1.15l1.335 4.064h.008l1.347-4.064h1.095c.242 2.015.384 3.86.428 5.53zm4.017-4.08c-.378 2.045-.876 3.533-1.492 4.46-.482.716-1.01 1.073-1.583 1.073-.153 0-.34-.046-.566-.138v-.494c.11.017.24.026.386.026.268 0 .483-.075.647-.222.197-.18.295-.382.295-.605 0-.155-.077-.47-.23-.944L6.23 14.615h.91l.727 2.36c.164.536.233.91.205 1.123.4-1.064.678-2.227.835-3.483zm12.325 4.08h-2.63v-5.53h.885v4.85h1.745zm-3.32.135l-1.016-.5c.09-.076.177-.158.255-.25.433-.506.648-1.258.648-2.253 0-1.83-.718-2.746-2.155-2.746-.704 0-1.254.232-1.65.697-.43.508-.646 1.256-.646 2.245 0 .972.19 1.686.574 2.14.35.41.877.615 1.583.615.264 0 .506-.033.725-.098l1.325.772.36-.622zM15.5 17.588c-.225-.36-.337-.94-.337-1.736 0-1.393.424-2.09 1.27-2.09.443 0 .77.167.977.5.224.362.336.936.336 1.723 0 1.404-.424 2.108-1.27 2.108-.445 0-.77-.167-.978-.5zm-1.658-.425c0 .47-.172.856-.516 1.156-.344.3-.803.45-1.384.45-.543 0-1.064-.172-1.573-.515l.237-.476c.438.22.833.328 1.19.328.332 0 .593-.073.783-.22a.754.754 0 00.3-.615c0-.33-.23-.61-.648-.845-.388-.213-1.163-.657-1.163-.657-.422-.307-.632-.636-.632-1.177 0-.45.157-.81.47-1.085.315-.278.72-.415 1.22-.415.512 0 .98.136 1.4.41l-.213.476a2.726 2.726 0 00-1.064-.23c-.283 0-.502.068-.654.206a.685.685 0 00-.248.524c0 .328.234.61.666.85.393.215 1.187.67 1.187.67.433.305.648.63.648 1.168zm9.382-5.852c-.535-.014-.95.04-1.297.188-.1.04-.26.04-.274.167.055.053.063.14.11.214.08.134.218.313.346.407.14.11.28.216.427.31.26.16.555.255.81.416.145.094.293.213.44.313.073.05.12.14.214.172v-.02c-.046-.06-.06-.147-.105-.214-.067-.067-.134-.127-.2-.193a3.223 3.223 0 00-.695-.675c-.214-.146-.682-.35-.77-.595l-.013-.014c.146-.013.32-.066.46-.106.227-.06.435-.047.67-.106.106-.027.213-.06.32-.094v-.06c-.12-.12-.21-.283-.334-.395a8.867 8.867 0 00-1.104-.823c-.21-.134-.476-.22-.697-.334-.08-.04-.214-.06-.26-.127-.12-.146-.19-.34-.275-.514a17.69 17.69 0 01-.547-1.163c-.12-.262-.193-.523-.34-.763-.69-1.137-1.437-1.826-2.586-2.5-.247-.14-.543-.2-.856-.274-.167-.008-.334-.02-.5-.027-.11-.047-.216-.174-.31-.235-.38-.24-1.364-.76-1.644-.072-.18.434.267.862.422 1.082.115.153.26.328.34.5.047.116.06.235.107.356.106.294.207.622.347.897.073.14.153.287.247.413.054.073.146.107.167.227-.094.136-.1.334-.154.5-.24.757-.146 1.693.194 2.25.107.166.362.534.703.393.3-.12.234-.5.32-.835.02-.08.007-.133.048-.187v.015c.094.188.188.367.274.555.206.328.566.668.867.895.16.12.287.328.487.402v-.02h-.015c-.043-.058-.1-.086-.154-.133a3.445 3.445 0 01-.35-.4 8.76 8.76 0 01-.747-1.218c-.11-.21-.202-.436-.29-.643-.04-.08-.04-.2-.107-.24-.1.146-.247.273-.32.453-.127.288-.14.642-.188 1.01-.027.007-.014 0-.027.014-.214-.052-.287-.274-.367-.46-.2-.475-.233-1.238-.06-1.785.047-.14.247-.582.167-.716-.042-.127-.174-.2-.247-.303a2.478 2.478 0 01-.24-.427c-.16-.374-.24-.788-.414-1.162-.08-.173-.22-.354-.334-.513-.127-.18-.267-.307-.368-.52-.033-.073-.08-.194-.027-.274.014-.054.042-.075.094-.09.088-.072.335.022.422.062.247.1.455.194.662.334.094.066.195.193.315.226h.14c.214.047.455.014.655.073.355.114.675.28.962.46a5.953 5.953 0 012.085 2.286c.08.154.115.295.188.455.14.33.313.663.455.982.14.315.275.636.476.897.1.14.502.213.682.286.133.06.34.115.46.188.23.14.454.3.67.454.11.076.443.243.463.378z"/></svg>MySQL</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg>Figma</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.18.387-.316.605-.406V8.835c-.217-.091-.424-.222-.6-.401-.545-.545-.676-1.342-.396-2.009L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187"/></svg>Git</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0v24h24V0zm3.723 3.111h5v1.834h-1.39v6.277h1.39v1.834h-5v-1.834h1.444V4.945H3.723zm11.055 0H17v6.5c0 .612-.055 1.111-.222 1.556-.167.444-.39.777-.723 1.11-.277.279-.666.557-1.11.668a3.933 3.933 0 0 1-1.445.278c-.778 0-1.444-.167-1.944-.445a4.81 4.81 0 0 1-1.279-1.056l1.39-1.555c.277.334.555.555.833.722.277.167.611.278.945.278.389 0 .721-.111 1-.389.221-.278.333-.667.333-1.278zM2.222 19.5h9V21h-9z"/></svg>IntelliJ IDEA</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"/></svg>Jira</li>
+                    </ul>
                 </div>
                 <h3 class="project-section">Contribuições</h3>
                 <p>
@@ -428,33 +634,17 @@
                 Essas situações me ajudaram a construir uma postura mais <strong>proativa e orientada à responsabilidade</strong>.
                 </p>
                 </details>
-            
-                    </div>
-                </details>
-            </section>
+            </div>
+        </dialog>
 
-            <section class="project" id="projeto-3" aria-labelledby="projeto-3-titulo">
-                <div class="project-top">
-                    <figure class="project-photo fade-in">
-                        <img src="assets/pontual/pontual.gif" alt="Demonstração do Pontual, começando pela tela de login" loading="lazy">
-                        <figcaption>Projeto 03 — visão geral</figcaption>
-                    </figure>
-                    <header class="project-head fade-in">
-                        <div class="project-number" aria-hidden="true">
-                            <span>03</span>
-                            <span>Projeto</span>
-                        </div>
-                        <div>
-                            <p class="project-kicker">3º Semestre • 1/2025 • Cliente: Altave</p>
-                            <h2 class="project-name" id="projeto-3-titulo"><a href="https://github.com/LuizHRFerreira/point-system" target="_blank" rel="noopener">Pontual - Sistema de Ponto<span class="sr-only"> (abre em nova aba)</span></a></h2>
-                            <p class="project-lead">Aplicação web desenvolvida para monitorar as horas trabalhadas de funcionários de empresas terceirizadas, com cadastros, relatórios e dashboards interativos.</p>
-                        </div>
-                    </header>
-                </div>
-                <a class="project-repo fade-in" href="https://github.com/LuizHRFerreira/point-system" target="_blank" rel="noopener">Ver repositório no GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a>
-                <details class="project-details fade-in">
-                    <summary>Detalhes do Projeto</summary>
-                    <div class="project-content">
+        <dialog class="project-dialog" id="projeto-3" aria-labelledby="projeto-3-titulo">
+            <div class="project-dialog-top">
+                <p class="project-kicker">3º Semestre • 1/2025 • Cliente: Altave</p>
+                <button class="project-dialog-close" type="button" aria-label="Fechar">×</button>
+            </div>
+            <div class="project-content">
+                <h2 class="project-name" id="projeto-3-titulo">Pontual - Sistema de Ponto</h2>
+                <p class="project-lead">Aplicação web desenvolvida para monitorar as horas trabalhadas de funcionários de empresas terceirizadas, com cadastros, relatórios e dashboards interativos.</p>
                 <h3 class="project-section">Introdução</h3>
                 <p>
                 No primeiro semestre de 2025, desenvolvemos o <b>Pontual</b>, uma aplicação web criada para monitorar as horas trabalhadas de funcionários de empresas terceirizadas. O projeto foi desenvolvido para a <b>Altave</b>, empresa que atua com coleta de imagens e reconhecimento facial e que hoje aplica essa tecnologia em contextos de segurança, como plataformas petrolíferas.
@@ -465,8 +655,20 @@
                 <p>
                 Neste semestre, a equipe <a href="https://github.com/Steam-Ducks" target="_blank" rel="noopener"><b>Steam Ducks</b><span class="sr-only"> (abre em nova aba)</span></a> teve oito integrantes (Alexander Silva, Carlos Daniel, Felipe Reis, Isabelly Sousa, Lucas Acosta, Rafaella Cruz, Samuel Prado e eu), organizados segundo o Scrum. Meu papel na equipe foi o de <b>desenvolvedor</b>.
                 </p>
-                <div class="project-figure">
-                <img loading="lazy" src="assets/pontual/tecnologias.png" alt="Tecnologias utilizadas no projeto: Java, Figma, Git, GitHub, IntelliJ IDEA, PostgreSQL, Spring, Vue.js, Supabase e VS Code">
+                <div class="project-tech">
+                    <h4 class="project-tech-title">Tecnologias utilizadas</h4>
+                    <ul class="project-tech-list">
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.851 18.56s-.917.534.653.714c1.902.218 2.874.187 4.969-.211 0 0 .552.346 1.321.646-4.699 2.013-10.633-.118-6.943-1.149M8.276 15.933s-1.028.761.542.924c2.032.209 3.636.227 6.413-.308 0 0 .384.389.987.602-5.679 1.661-12.007.13-7.942-1.218M13.116 11.475c1.158 1.333-.304 2.533-.304 2.533s2.939-1.518 1.589-3.418c-1.261-1.772-2.228-2.652 3.007-5.688 0-.001-8.216 2.051-4.292 6.573M19.33 20.504s.679.559-.747.991c-2.712.822-11.288 1.069-13.669.033-.856-.373.75-.89 1.254-.998.527-.114.828-.093.828-.093-.953-.671-6.156 1.317-2.643 1.887 9.58 1.553 17.462-.7 14.977-1.82M9.292 13.21s-4.362 1.036-1.544 1.412c1.189.159 3.561.123 5.77-.062 1.806-.152 3.618-.477 3.618-.477s-.637.272-1.098.587c-4.429 1.165-12.986.623-10.522-.568 2.082-1.006 3.776-.892 3.776-.892M17.116 17.584c4.503-2.34 2.421-4.589.968-4.285-.355.074-.515.138-.515.138s.132-.207.385-.297c2.875-1.011 5.086 2.981-.928 4.562 0-.001.07-.062.09-.118M14.401 0s2.494 2.494-2.365 6.33c-3.896 3.077-.888 4.832-.001 6.836-2.274-2.053-3.943-3.858-2.824-5.539 1.644-2.469 6.197-3.665 5.19-7.627M9.734 23.924c4.322.277 10.959-.153 11.116-2.198 0 0-.302.775-3.572 1.391-3.688.694-8.239.613-10.937.168 0-.001.553.457 3.393.639"/></svg>Java</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg>Figma</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.18.387-.316.605-.406V8.835c-.217-.091-.424-.222-.6-.401-.545-.545-.676-1.342-.396-2.009L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187"/></svg>Git</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0v24h24V0zm3.723 3.111h5v1.834h-1.39v6.277h1.39v1.834h-5v-1.834h1.444V4.945H3.723zm11.055 0H17v6.5c0 .612-.055 1.111-.222 1.556-.167.444-.39.777-.723 1.11-.277.279-.666.557-1.11.668a3.933 3.933 0 0 1-1.445.278c-.778 0-1.444-.167-1.944-.445a4.81 4.81 0 0 1-1.279-1.056l1.39-1.555c.277.334.555.555.833.722.277.167.611.278.945.278.389 0 .721-.111 1-.389.221-.278.333-.667.333-1.278zM2.222 19.5h9V21h-9z"/></svg>IntelliJ IDEA</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></svg>PostgreSQL</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8537 1.4158a10.4504 10.4504 0 0 1-1.284 2.2471A11.9666 11.9666 0 1 0 3.8518 20.7757l.4445.3951a11.9543 11.9543 0 0 0 19.6316-8.2971c.3457-3.0126-.568-6.8649-2.0743-11.458zM5.5805 20.8745a1.0174 1.0174 0 1 1-.1482-1.4323 1.0396 1.0396 0 0 1 .1482 1.4323zm16.1991-3.5806c-2.9385 3.9263-9.2601 2.5928-13.2852 2.7904 0 0-.7161.0494-1.4323.1481 0 0 .2717-.1234.6174-.2469 2.8398-.9877 4.1732-1.1853 5.9018-2.0743 3.2349-1.6545 6.4698-5.2844 7.1118-9.0379-1.2347 3.6053-4.9881 6.7167-8.3959 7.9761-2.3459.8643-6.5685 1.7039-6.5685 1.7039l-.1729-.0988c-2.8645-1.4076-2.9632-7.6304 2.2718-9.6306 2.2966-.889 4.4696-.395 6.9637-.9877 2.6422-.6174 5.7043-2.5929 6.939-5.1857 1.3828 4.1732 3.062 10.643.0493 14.6434z"/></svg>Spring</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M24,1.61H14.06L12,5.16,9.94,1.61H0L12,22.39ZM12,14.08,5.16,2.23H9.59L12,6.41l2.41-4.18h4.43Z"/></svg>Vue.js</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></svg>Supabase</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/></svg>VS Code</li>
+                    </ul>
                 </div>
                 <h3 class="project-section">Contribuições</h3>
                 <p>
@@ -608,33 +810,17 @@
                 Essa visão foi importante para minha evolução porque comecei a deixar de enxergar desenvolvimento apenas como a implementação de funcionalidades isoladas. Passei a compreender melhor que <strong>uma aplicação é um conjunto de componentes interdependentes e que uma boa solução precisa considerar essas relações</strong>.
                 </p>
                 </details>
-            
-                    </div>
-                </details>
-            </section>
+            </div>
+        </dialog>
 
-            <section class="project" id="projeto-4" aria-labelledby="projeto-4-titulo">
-                <div class="project-top">
-                    <figure class="project-photo fade-in">
-                        <img src="assets/trafegou/trafegou-dashboard-principal.png" alt="Dashboard principal do projeto Tráfegou" loading="lazy">
-                        <figcaption>Projeto 04 — visão geral</figcaption>
-                    </figure>
-                    <header class="project-head fade-in">
-                        <div class="project-number" aria-hidden="true">
-                            <span>04</span>
-                            <span>Projeto</span>
-                        </div>
-                        <div>
-                            <p class="project-kicker">4º Semestre • 2/2025 • Cliente: Prefeitura de São José dos Campos</p>
-                            <h2 class="project-name" id="projeto-4-titulo"><a href="https://github.com/LuizHRFerreira/traffic-monitoring-system" target="_blank" rel="noopener">Tráfegou - Monitoramento de Tráfego Inteligente<span class="sr-only"> (abre em nova aba)</span></a></h2>
-                            <p class="project-lead">Aplicação web full stack desenvolvida para monitorar indicadores de mobilidade urbana, classificar regiões por níveis de tráfego e apoiar a gestão de alertas e protocolos de ação.</p>
-                        </div>
-                    </header>
-                </div>
-                <a class="project-repo fade-in" href="https://github.com/LuizHRFerreira/traffic-monitoring-system" target="_blank" rel="noopener">Ver repositório no GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a>
-                <details class="project-details fade-in">
-                    <summary>Detalhes do Projeto</summary>
-                    <div class="project-content">
+        <dialog class="project-dialog" id="projeto-4" aria-labelledby="projeto-4-titulo">
+            <div class="project-dialog-top">
+                <p class="project-kicker">4º Semestre • 2/2025 • Cliente: Prefeitura de São José dos Campos</p>
+                <button class="project-dialog-close" type="button" aria-label="Fechar">×</button>
+            </div>
+            <div class="project-content">
+                <h2 class="project-name" id="projeto-4-titulo">Tráfegou - Monitoramento de Tráfego Inteligente</h2>
+                <p class="project-lead">Aplicação web full stack desenvolvida para monitorar indicadores de mobilidade urbana, classificar regiões por níveis de tráfego e apoiar a gestão de alertas e protocolos de ação.</p>
                 <h3 class="project-section">Introdução</h3>
                 <p>
                 No segundo semestre de 2025, desenvolvemos o projeto <b>Tráfegou - Monitoramento de Tráfego Inteligente</b>, uma aplicação web criada para apoiar o monitoramento contínuo da mobilidade urbana. O desafio partiu de uma necessidade da <b>Prefeitura de São José dos Campos</b>, e o sistema foi pensado para consolidar indicadores de tráfego por região, atribuir níveis de monitoramento, gerar alertas automáticos vinculados a protocolos de ação e registrar as providências tomadas pelos gestores, apoiando a tomada de decisão.
@@ -645,8 +831,20 @@
                 <p>
                 A equipe <a href="https://github.com/Steam-Ducks" target="_blank" rel="noopener"><b>Steam Ducks</b><span class="sr-only"> (abre em nova aba)</span></a> manteve os mesmos oito integrantes do semestre anterior, organizados segundo o Scrum. Meu papel na equipe foi o de <b>desenvolvedor</b>.
                 </p>
-                <div class="project-figure">
-                <img loading="lazy" src="assets/trafegou/tecnologias.png" alt="Tecnologias utilizadas no projeto: Java, Spring, Oracle, Vue.js, TypeScript, Leaflet, Chart.js, Docker, GitHub e VS Code">
+                <div class="project-tech">
+                    <h4 class="project-tech-title">Tecnologias utilizadas</h4>
+                    <ul class="project-tech-list">
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.851 18.56s-.917.534.653.714c1.902.218 2.874.187 4.969-.211 0 0 .552.346 1.321.646-4.699 2.013-10.633-.118-6.943-1.149M8.276 15.933s-1.028.761.542.924c2.032.209 3.636.227 6.413-.308 0 0 .384.389.987.602-5.679 1.661-12.007.13-7.942-1.218M13.116 11.475c1.158 1.333-.304 2.533-.304 2.533s2.939-1.518 1.589-3.418c-1.261-1.772-2.228-2.652 3.007-5.688 0-.001-8.216 2.051-4.292 6.573M19.33 20.504s.679.559-.747.991c-2.712.822-11.288 1.069-13.669.033-.856-.373.75-.89 1.254-.998.527-.114.828-.093.828-.093-.953-.671-6.156 1.317-2.643 1.887 9.58 1.553 17.462-.7 14.977-1.82M9.292 13.21s-4.362 1.036-1.544 1.412c1.189.159 3.561.123 5.77-.062 1.806-.152 3.618-.477 3.618-.477s-.637.272-1.098.587c-4.429 1.165-12.986.623-10.522-.568 2.082-1.006 3.776-.892 3.776-.892M17.116 17.584c4.503-2.34 2.421-4.589.968-4.285-.355.074-.515.138-.515.138s.132-.207.385-.297c2.875-1.011 5.086 2.981-.928 4.562 0-.001.07-.062.09-.118M14.401 0s2.494 2.494-2.365 6.33c-3.896 3.077-.888 4.832-.001 6.836-2.274-2.053-3.943-3.858-2.824-5.539 1.644-2.469 6.197-3.665 5.19-7.627M9.734 23.924c4.322.277 10.959-.153 11.116-2.198 0 0-.302.775-3.572 1.391-3.688.694-8.239.613-10.937.168 0-.001.553.457 3.393.639"/></svg>Java</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8537 1.4158a10.4504 10.4504 0 0 1-1.284 2.2471A11.9666 11.9666 0 1 0 3.8518 20.7757l.4445.3951a11.9543 11.9543 0 0 0 19.6316-8.2971c.3457-3.0126-.568-6.8649-2.0743-11.458zM5.5805 20.8745a1.0174 1.0174 0 1 1-.1482-1.4323 1.0396 1.0396 0 0 1 .1482 1.4323zm16.1991-3.5806c-2.9385 3.9263-9.2601 2.5928-13.2852 2.7904 0 0-.7161.0494-1.4323.1481 0 0 .2717-.1234.6174-.2469 2.8398-.9877 4.1732-1.1853 5.9018-2.0743 3.2349-1.6545 6.4698-5.2844 7.1118-9.0379-1.2347 3.6053-4.9881 6.7167-8.3959 7.9761-2.3459.8643-6.5685 1.7039-6.5685 1.7039l-.1729-.0988c-2.8645-1.4076-2.9632-7.6304 2.2718-9.6306 2.2966-.889 4.4696-.395 6.9637-.9877 2.6422-.6174 5.7043-2.5929 6.939-5.1857 1.3828 4.1732 3.062 10.643.0493 14.6434z"/></svg>Spring</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.412 4.412h-8.82a7.588 7.588 0 0 0-.008 15.176h8.828a7.588 7.588 0 0 0 0-15.176zm-.193 12.502H7.786a4.915 4.915 0 0 1 0-9.828h8.433a4.914 4.914 0 1 1 0 9.828z"/></svg>Oracle</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M24,1.61H14.06L12,5.16,9.94,1.61H0L12,22.39ZM12,14.08,5.16,2.23H9.59L12,6.41l2.41-4.18h4.43Z"/></svg>Vue.js</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></svg>TypeScript</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.69 0c-.355.574-8.432 4.74-10.856 8.649-2.424 3.91-3.116 6.988-2.237 9.882.879 2.893 2.559 2.763 3.516 3.717.958.954 2.257 2.113 4.332 1.645 2.717-.613 5.335-2.426 6.638-7.508 1.302-5.082.448-9.533-.103-11.99A35.395 35.395 0 0 0 17.69 0zm-.138.858l-9.22 21.585-.574-.577Z"/></svg>Leaflet</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L1.605 6v12L12 24l10.395-6V6zm0 1.41l9.172 5.295v10.59L12 22.59l-9.172-5.295V6.705zM5.902 8.334c-1.306 0-1.983.956-2.574 2.41v6.262L12 22.014l8.672-5.008v-5.971c-.447-.264-.894-.412-1.336-.412-4.275 0-3.97 4.885-6.717 5.8-2.748.917-3.511-8.089-6.717-8.089zm12.364.457c-2.9 0-2.137 4.732-5.342 4.732-1.63 0-2.52-1.317-3.477-1.981.148.326.3.655.442.98.467 1.068.922 2.09 1.379 2.734.228.322.455.541.644.644a.595.595 0 0 0 .549.05c.558-.187.968-.571 1.36-1.112.39-.541.74-1.228 1.154-1.916.413-.688.894-1.385 1.59-1.918.695-.534 1.607-.881 2.77-.881.465 0 .908.136 1.337.352v-.121c-.633-.849-1.348-1.563-2.406-1.563zm-6.68.152c-.868 0-1.491.82-2.076 2.06.094.055.192.106.277.167 1.06.761 1.798 1.853 3.137 1.853.678 0 1.067-.218 1.418-.585-.722-1.546-1.432-3.492-2.756-3.495Z"/></svg>Chart.js</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></svg>Docker</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/></svg>VS Code</li>
+                    </ul>
                 </div>
                 <h3 class="project-section">Contribuições</h3>
                 <p>
@@ -785,33 +983,17 @@
                 Foi um passo importante para desenvolver uma postura mais próxima da realidade profissional, em que o desenvolvedor precisa ter autonomia para <strong>investigar, tomar decisões técnicas e assumir responsabilidade pela entrega</strong>.
                 </p>
                 </details>
-            
-                    </div>
-                </details>
-            </section>
+            </div>
+        </dialog>
 
-            <section class="project" id="projeto-5" aria-labelledby="projeto-5-titulo">
-                <div class="project-top">
-                    <figure class="project-photo fade-in">
-                        <img src="assets/scar/scar-dashboard-principal.png" alt="Tela de login do SCAR" loading="lazy">
-                        <figcaption>Projeto 05 — visão geral</figcaption>
-                    </figure>
-                    <header class="project-head fade-in">
-                        <div class="project-number" aria-hidden="true">
-                            <span>05</span>
-                            <span>Projeto</span>
-                        </div>
-                        <div>
-                            <p class="project-kicker">5º Semestre • 1/2026 • Cliente: SIATT</p>
-                            <h2 class="project-name" id="projeto-5-titulo"><a href="https://github.com/LuizHRFerreira/strategic-cost-analytics" target="_blank" rel="noopener">SCAR - Sistema de Controle e Autonomia de Recursos<span class="sr-only"> (abre em nova aba)</span></a></h2>
-                            <p class="project-lead">Solução analítica desenvolvida para a SIATT, com Data Warehouse que integra dados de ERP e PLM para consolidar custos de materiais e horas técnicas por projeto e programa, apoiando o acompanhamento orçamentário e a tomada de decisão.</p>
-                        </div>
-                    </header>
-                </div>
-                <a class="project-repo fade-in" href="https://github.com/LuizHRFerreira/strategic-cost-analytics" target="_blank" rel="noopener">Ver repositório no GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a>
-                <details class="project-details fade-in">
-                    <summary>Detalhes do Projeto</summary>
-                    <div class="project-content">
+        <dialog class="project-dialog" id="projeto-5" aria-labelledby="projeto-5-titulo">
+            <div class="project-dialog-top">
+                <p class="project-kicker">5º Semestre • 1/2026 • Cliente: SIATT</p>
+                <button class="project-dialog-close" type="button" aria-label="Fechar">×</button>
+            </div>
+            <div class="project-content">
+                <h2 class="project-name" id="projeto-5-titulo">SCAR - Sistema de Controle e Autonomia de Recursos</h2>
+                <p class="project-lead">Solução analítica desenvolvida para a SIATT, com Data Warehouse que integra dados de ERP e PLM para consolidar custos de materiais e horas técnicas por projeto e programa, apoiando o acompanhamento orçamentário e a tomada de decisão.</p>
                 <h3 class="project-section">Introdução</h3>
                 <p>
                 No primeiro semestre de 2026, desenvolvemos o <b>SCAR (Sistema de Controle e Autonomia de Recursos)</b>, uma solução analítica criada para a <b>SIATT</b>, empresa brasileira do setor de defesa especializada em sistemas de mísseis inteligentes, sistemas embarcados críticos e integração de alta tecnologia para aplicações militares. Por se tratar de um ambiente de alta segurança, o projeto exigiu atenção especial a controle de acesso, rastreabilidade e documentação formal das decisões técnicas.
@@ -825,8 +1007,21 @@
                 <p>
                 A equipe <a href="https://github.com/Steam-Ducks" target="_blank" rel="noopener"><b>Steam Ducks</b><span class="sr-only"> (abre em nova aba)</span></a> teve oito integrantes (Alexander Silva, Carlos Daniel, Felipe Reis, Isabelly Sousa, Mariana Oliveira, Rafaella Cruz, Samuel Prado e eu), organizados segundo o Scrum. Meu papel na equipe foi o de <b>Product Owner</b> e, na distribuição das frentes de DevOps, fiquei responsável pela de <b>rastreabilidade de requisitos</b>.
                 </p>
-                <div class="project-figure">
-                <img loading="lazy" src="assets/scar/tecnologias.png" alt="Tecnologias utilizadas no projeto: Python, Django, PostgreSQL, Vue.js, TypeScript, Docker, Git, GitHub, GitHub Actions, Figma e VS Code">
+                <div class="project-tech">
+                    <h4 class="project-tech-title">Tecnologias utilizadas</h4>
+                    <ul class="project-tech-list">
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></svg>Python</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.146 0h3.924v18.166c-2.013.382-3.491.535-5.096.535-4.791 0-7.288-2.166-7.288-6.32 0-4.002 2.65-6.6 6.753-6.6.637 0 1.121.05 1.707.203zm0 9.143a3.894 3.894 0 00-1.325-.204c-1.988 0-3.134 1.223-3.134 3.365 0 2.09 1.096 3.236 3.109 3.236.433 0 .79-.025 1.35-.102V9.142zM21.314 6.06v9.098c0 3.134-.229 4.638-.917 5.937-.637 1.249-1.478 2.039-3.211 2.905l-3.644-1.733c1.733-.815 2.574-1.53 3.109-2.625.561-1.121.739-2.421.739-5.835V6.059h3.924zM17.39.021h3.924v4.026H17.39z"/></svg>Django</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></svg>PostgreSQL</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M24,1.61H14.06L12,5.16,9.94,1.61H0L12,22.39ZM12,14.08,5.16,2.23H9.59L12,6.41l2.41-4.18h4.43Z"/></svg>Vue.js</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></svg>TypeScript</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></svg>Docker</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.18.387-.316.605-.406V8.835c-.217-.091-.424-.222-.6-.401-.545-.545-.676-1.342-.396-2.009L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187"/></svg>Git</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></svg>GitHub Actions</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg>Figma</li>
+                    <li><svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/></svg>VS Code</li>
+                    </ul>
                 </div>
                 <h3 class="project-section">Contribuições</h3>
                 <p>
@@ -999,174 +1194,8 @@
                 Essa combinação me ajudou a desenvolver uma visão mais completa sobre projetos de software. Comecei a perceber que uma boa solução depende tanto de entender corretamente <strong>o problema que precisa ser resolvido</strong> quanto de compreender <strong>as limitações e possibilidades da tecnologia utilizada para resolvê-lo</strong>.
                 </p>
                 </details>
-            
-                    </div>
-                </details>
-            </section>
             </div>
+        </dialog>
 
-            <!-- projetos profissionais (Pandô APPs): textos provisórios; foto e link entram depois -->
-            <div class="projects-panel" id="projetos-profissionais" role="tabpanel" aria-labelledby="aba-profissionais">
-                <section class="project project-text" id="trabalho-1" aria-labelledby="trabalho-1-titulo">
-                    <div class="project-top">
-                        <!-- foto: salvar em assets/eumobi/capa.png, tirar a classe "project-text" da section e descomentar
-                        <figure class="project-photo fade-in">
-                            <img src="assets/eumobi/capa.png" alt="Tela do EuMobi" loading="lazy">
-                            <figcaption>Projeto 01 — visão geral</figcaption>
-                        </figure>
-                        -->
-                        <header class="project-head fade-in">
-                            <div class="project-number" aria-hidden="true">
-                                <span>01</span>
-                                <span>Projeto</span>
-                            </div>
-                            <div>
-                                <p class="project-kicker">Pandô APPs • 2025</p>
-                                <h2 class="project-name" id="trabalho-1-titulo">EuMobi</h2>
-                                <p class="project-lead">Integração com o Supabase, com novas tabelas e fluxos de dados.</p>
-                            </div>
-                        </header>
-                    </div>
-                    <!-- link: trocar ENDERECO pelo site e descomentar
-                    <a class="project-repo fade-in" href="ENDERECO" target="_blank" rel="noopener">Acessar o site <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a>
-                    -->
-                </section>
-
-                <section class="project project-text" id="trabalho-2" aria-labelledby="trabalho-2-titulo">
-                    <div class="project-top">
-                        <!-- foto: salvar em assets/click-barber/capa.png, tirar a classe "project-text" da section e descomentar
-                        <figure class="project-photo fade-in">
-                            <img src="assets/click-barber/capa.png" alt="Tela do Click Barber" loading="lazy">
-                            <figcaption>Projeto 02 — visão geral</figcaption>
-                        </figure>
-                        -->
-                        <header class="project-head fade-in">
-                            <div class="project-number" aria-hidden="true">
-                                <span>02</span>
-                                <span>Projeto</span>
-                            </div>
-                            <div>
-                                <p class="project-kicker">Pandô APPs • 2025</p>
-                                <h2 class="project-name" id="trabalho-2-titulo">Click Barber</h2>
-                                <p class="project-lead">Automação de documentos e correção de bugs.</p>
-                            </div>
-                        </header>
-                    </div>
-                    <!-- link: trocar ENDERECO pelo site e descomentar
-                    <a class="project-repo fade-in" href="ENDERECO" target="_blank" rel="noopener">Acessar o site <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a>
-                    -->
-                </section>
-
-                <section class="project project-text" id="trabalho-3" aria-labelledby="trabalho-3-titulo">
-                    <div class="project-top">
-                        <!-- foto: salvar em assets/super-p/capa.png, tirar a classe "project-text" da section e descomentar
-                        <figure class="project-photo fade-in">
-                            <img src="assets/super-p/capa.png" alt="Tela do Super P" loading="lazy">
-                            <figcaption>Projeto 03 — visão geral</figcaption>
-                        </figure>
-                        -->
-                        <header class="project-head fade-in">
-                            <div class="project-number" aria-hidden="true">
-                                <span>03</span>
-                                <span>Projeto</span>
-                            </div>
-                            <div>
-                                <p class="project-kicker">Pandô APPs • 2025</p>
-                                <h2 class="project-name" id="trabalho-3-titulo">Super P</h2>
-                                <p class="project-lead">Automação de documentos e correção de bugs.</p>
-                            </div>
-                        </header>
-                    </div>
-                    <!-- link: trocar ENDERECO pelo site e descomentar
-                    <a class="project-repo fade-in" href="ENDERECO" target="_blank" rel="noopener">Acessar o site <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a>
-                    -->
-                </section>
-
-                <section class="project project-text" id="trabalho-4" aria-labelledby="trabalho-4-titulo">
-                    <div class="project-top">
-                        <!-- foto: salvar em assets/caf-sistemas/capa.png, tirar a classe "project-text" da section e descomentar
-                        <figure class="project-photo fade-in">
-                            <img src="assets/caf-sistemas/capa.png" alt="Tela do CAF Sistemas" loading="lazy">
-                            <figcaption>Projeto 04 — visão geral</figcaption>
-                        </figure>
-                        -->
-                        <header class="project-head fade-in">
-                            <div class="project-number" aria-hidden="true">
-                                <span>04</span>
-                                <span>Projeto</span>
-                            </div>
-                            <div>
-                                <p class="project-kicker">Pandô APPs • 2025</p>
-                                <h2 class="project-name" id="trabalho-4-titulo">CAF Sistemas</h2>
-                                <p class="project-lead">Automação de documentos e correção de bugs.</p>
-                            </div>
-                        </header>
-                    </div>
-                    <!-- link: trocar ENDERECO pelo site e descomentar
-                    <a class="project-repo fade-in" href="ENDERECO" target="_blank" rel="noopener">Acessar o site <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a>
-                    -->
-                </section>
-            </div>
-        </div>
-
-
-        </main>
-
-
-        <footer class="contact" id="contato" data-theme="dark" aria-labelledby="contato-titulo">
-            <div class="contact-main">
-                <div>
-                    <h2 class="contact-title fade-in" id="contato-titulo">Contato</h2>
-                    <p class="contact-text fade-in">Tem um projeto, uma vaga ou uma ideia? Vamos conversar.</p>
-                </div>
-                <ul class="contact-links">
-                    <li class="fade-in">
-                        <a href="mailto:luixhferreira@gmail.com">
-                            <svg class="contact-icon contact-icon-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6.5 9 6.5 9-6.5"/></svg>
-                            <span class="sr-only">E-mail: </span>
-                            <span class="contact-value">luixhferreira@gmail.com</span>
-                            <span class="contact-arrow" aria-hidden="true">↗</span>
-                        </a>
-                    </li>
-                    <li class="fade-in">
-                        <a href="https://www.linkedin.com/in/luiz-henrique-rabello-ferreira-3600752ba/" target="_blank" rel="noopener">
-                            <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                            <span class="sr-only">LinkedIn: </span>
-                            <span class="contact-value">Luiz Henrique Rabello Ferreira</span>
-                            <span class="contact-arrow" aria-hidden="true">↗</span>
-                            <span class="sr-only"> (abre em nova aba)</span>
-                        </a>
-                    </li>
-                    <li class="fade-in">
-                        <a href="https://github.com/LuizHRFerreira" target="_blank" rel="noopener">
-                            <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                            <span class="sr-only">GitHub: </span>
-                            <span class="contact-value">LuizHRFerreira</span>
-                            <span class="contact-arrow" aria-hidden="true">↗</span>
-                            <span class="sr-only"> (abre em nova aba)</span>
-                        </a>
-                    </li>
-                    <li class="fade-in">
-                        <a href="https://www.instagram.com/louie.san/" target="_blank" rel="noopener">
-                            <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
-                            <span class="sr-only">Instagram: </span>
-                            <span class="contact-value">@louie.san</span>
-                            <span class="contact-arrow" aria-hidden="true">↗</span>
-                            <span class="sr-only"> (abre em nova aba)</span>
-                        </a>
-                    </li>
-                    <li class="fade-in">
-                        <a href="https://x.com/SeathSan" target="_blank" rel="noopener">
-                            <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
-                            <span class="sr-only">X: </span>
-                            <span class="contact-value">@SeathSan</span>
-                            <span class="contact-arrow" aria-hidden="true">↗</span>
-                            <span class="sr-only"> (abre em nova aba)</span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-            <p class="contact-legal fade-in">© 2026 Luiz Henrique Rabello Ferreira · Fatec São José dos Campos</p>
-        </footer>
     </body>
 </html>

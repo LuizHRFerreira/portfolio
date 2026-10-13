@@ -1,3 +1,112 @@
+/* formação: cartões lado a lado (os mesmos cartões servem à grade de projetos) */
+.cards-block{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5vh 5%;
+}
+
+.cards-title{
+    margin: 0 0 4vh;
+    font-size: clamp(34px, calc(7vh - 16px), 64px);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+    text-align: center;
+    color: var(--accent);
+}
+
+.cards-grid{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+}
+
+.card{
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: var(--bg);
+    transition: border-color .3s ease, box-shadow .3s ease, opacity .8s ease, transform .8s cubic-bezier(.2, .8, .2, 1);
+}
+
+.js .card.fade-in.visible:hover{
+    border-color: var(--accent);
+    box-shadow: 0 12px 32px rgba(51, 51, 51, .12);
+    transform: translateY(-6px);
+    transition-delay: 0s;
+}
+
+.card-image{
+    height: 36vh;
+    overflow: hidden;
+    background-color: var(--soft);
+}
+
+.card-image img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform .4s ease;
+}
+
+.card:hover .card-image img{
+    transform: scale(1.06);
+}
+
+.card-content{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: clamp(20px, 3.5vh, 36px);
+}
+
+.card-title{
+    margin: 0;
+    font-size: clamp(20px, 3vh, 28px);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -.01em;
+}
+
+.card-institution{
+    font-size: clamp(16px, 2.1vh, 19px);
+    color: var(--muted);
+}
+
+.card-period{
+    font-size: clamp(14px, 1.9vh, 17px);
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.card-description{
+    margin-top: 6px;
+    font-size: clamp(16px, 2.1vh, 19px);
+    line-height: 1.55;
+    color: var(--text);
+}
+
+.card-tags{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.card-tags span:not(.sr-only){
+    padding: 6px 14px;
+    border-radius: 999px;
+    background-color: var(--soft);
+    font-size: 14px;
+}
+
+/* experiência: tabela de faixas (empresa e período, descrição, etiquetas) */
 .experience{
     display: flex;
     flex-direction: column;
@@ -6,17 +115,12 @@
 }
 
 .experience-header{
-    margin: 0 5% 3vh;
+    margin: 0 5% 4vh;
     font-size: clamp(34px, calc(7vh - 16px), 64px);
     font-weight: 400;
     line-height: 1.2;
     letter-spacing: -.02em;
     color: var(--accent);
-}
-
-/* respiro entre o grupo de formação e o de experiência */
-.experience-list + .experience-header{
-    margin-top: 8vh;
 }
 
 .experience-list{
@@ -30,7 +134,7 @@
     grid-template-columns: 3fr 2fr auto;
     align-items: center;
     gap: 64px;
-    padding: clamp(18px, calc(5.5vh - 24px), 60px) 5%;
+    padding: clamp(24px, calc(7vh - 24px), 72px) 5%;
     border-top: 1px solid var(--line);
 }
 
@@ -57,6 +161,11 @@
 .experience-company{
     font-size: clamp(26px, calc(5vh - 10px), 48px);
     letter-spacing: -.02em;
+    transition: color .2s;
+}
+
+.experience-item:hover .experience-company{
+    color: var(--accent);
 }
 
 .experience-date{
@@ -103,21 +212,50 @@
     color: var(--on-accent);
 }
 
-.experience-company{
-    transition: color .2s;
-}
-
-.experience-item:hover .experience-company{
-    color: var(--accent);
-}
-
 @media (max-width: 900px){
-    .experience-header{
-        font-size: 26px;
+    .cards-block{
+        padding: 56px 5%;
     }
 
-    .experience-role{
+    .cards-title{
+        margin-bottom: 24px;
+        font-size: 34px;
+        text-align: left;
+    }
+
+    .cards-grid{
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .card-image{
+        height: 180px;
+    }
+
+    .card-content{
+        padding: 20px;
+    }
+
+    .card-title{
+        font-size: 20px;
+    }
+
+    .card-institution,
+    .card-description{
         font-size: 16px;
+    }
+
+    .card-period{
+        font-size: 14px;
+    }
+
+    .experience{
+        padding: 56px 0;
+    }
+
+    .experience-header{
+        margin-bottom: 18px;
+        font-size: 34px;
     }
 
     .experience-item{
@@ -130,8 +268,20 @@
         font-size: 22px;
     }
 
+    .experience-date{
+        font-size: 15px;
+    }
+
+    .experience-role{
+        font-size: 16px;
+    }
+
     .experience-tags{
         min-width: 0;
         justify-content: flex-start;
+    }
+
+    .experience-tags span:not(.sr-only){
+        font-size: 14px;
     }
 }

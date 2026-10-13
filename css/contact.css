@@ -100,22 +100,42 @@
 }
 
 @media (max-width: 900px){
+    /* o contato fecha a página ocupando a tela inteira */
+    .contact{
+        min-height: var(--block-h);
+        padding: 56px 5% 28px;
+    }
+
     .contact-main{
         grid-template-columns: 1fr;
-        align-content: center;
-        gap: 32px;
+        gap: 28px;
+    }
+
+    .contact-title{
+        margin-bottom: 14px;
+        font-size: 34px;
+    }
+
+    .contact-text{
+        font-size: 28px;
     }
 
     .contact-links a{
         gap: 14px;
-        padding: 12px 8px;
+        padding: 14px 8px;
+    }
+
+    .contact-icon{
+        width: 24px;
+        height: 24px;
     }
 
     .contact-value{
-        font-size: 17px;
+        font-size: 16px;
     }
 
     .contact-legal{
+        padding-top: 32px;
         font-size: 11px;
         letter-spacing: .12em;
     }

@@ -71,27 +71,59 @@
     transform: scaleX(1);
 }
 
+.topbar-toggle{
+    display: none;
+}
+
 @media (prefers-reduced-motion: reduce){
     .topbar{
         animation: none;
     }
 }
 
+/* celular: nome à esquerda, botão "Menu" à direita e os links num painel que abre */
 @media (max-width: 900px){
     .topbar{
-        grid-template-columns: 1fr;
-        justify-items: center;
+        grid-template-columns: 1fr auto;
     }
 
-    /* no celular os cinco links ocupam a barra inteira */
-    .topbar-name{
-        display: none;
+    .topbar-toggle{
+        display: block;
+        padding: 8px 14px;
+        border: 1px solid var(--fg);
+        border-radius: 999px;
+        background: none;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--fg);
     }
 
     .topbar-links{
-        grid-column: 1;
-        gap: 2.8vw;
-        font-size: min(15px, 3.6vw);
-        white-space: nowrap;
+        display: none;
+        grid-column: 1 / -1;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 5% 20px;
+        border-bottom: 1px solid var(--line);
+        background-color: var(--bg);
+        font-size: 22px;
+    }
+
+    .topbar.open .topbar-links{
+        display: flex;
+    }
+
+    .topbar-links a{
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+    }
+
+    .topbar-links a::after{
+        display: none;
     }
 }

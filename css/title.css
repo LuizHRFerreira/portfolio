@@ -108,29 +108,29 @@
     text-align: right;
 }
 
+/* celular: foto, título e saudação empilhados no meio da tela */
 @media (max-width: 900px){
     .title{
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr auto auto;
-        gap: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 24px;
+        padding: 8px 5% 28px;
     }
 
     .title-image{
-        grid-column: 1;
-        width: min(46vw, 30vh);
+        width: min(56vw, 34vh);
     }
 
     .title-text{
-        grid-row: 2;
-        font-size: 12vw;
+        align-self: flex-start;
+        font-size: 15.5vw;
     }
 
     .title-intro{
-        grid-column: 1;
-        grid-row: 3;
-        justify-self: start;
         max-width: none;
         padding-bottom: 0;
+        font-size: 17px;
         text-align: left;
     }
 }

@@ -33,7 +33,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 block.querySelectorAll("[data-count]").forEach(countUp);
             }
         });
-    }, { threshold: 0.15 });
+    // vale quando o bloco cruza a faixa central da tela, por mais alto que ele seja
+    }, { rootMargin: "-20% 0px -20% 0px" });
 
     document.querySelectorAll("section, footer").forEach((block) => observer.observe(block));
 });

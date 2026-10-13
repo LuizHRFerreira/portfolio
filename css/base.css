@@ -126,9 +126,15 @@ footer{
 
 @media (max-width: 900px){
     html{
-        --topbar-h: 60px;
-        /* no celular há bloco mais alto que a tela: o encaixe não pode prender o scroll */
-        scroll-snap-type: y proximity;
+        --topbar-h: 56px;
+        /* no celular a página rola normalmente: os blocos têm a altura do conteúdo */
+        scroll-snap-type: none;
+    }
+
+    section,
+    footer{
+        min-height: 0;
+        scroll-snap-align: none;
     }
 }
 

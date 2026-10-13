@@ -17,3 +17,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     links.forEach((link) => observer.observe(document.querySelector(link.getAttribute("href"))));
 });
+
+// menu do celular: o botão abre e fecha o painel de links
+document.addEventListener("DOMContentLoaded", () => {
+    const topbar = document.querySelector(".topbar");
+    const toggle = document.querySelector(".topbar-toggle");
+
+    const setOpen = (open) => {
+        topbar.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", open);
+        toggle.textContent = open ? "Fechar" : "Menu";
+    };
+
+    toggle.addEventListener("click", () => setOpen(!topbar.classList.contains("open")));
+    topbar.querySelectorAll(".topbar-links a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && topbar.classList.contains("open")) {
+            setOpen(false);
+            toggle.focus();
+        }
+    });
+});
