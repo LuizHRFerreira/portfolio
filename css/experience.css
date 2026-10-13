@@ -1,0 +1,137 @@
+.experience{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5vh 0;
+}
+
+.experience-header{
+    margin: 0 5% 3vh;
+    font-size: clamp(34px, calc(7vh - 16px), 64px);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+    color: var(--accent);
+}
+
+/* respiro entre o grupo de formação e o de experiência */
+.experience-list + .experience-header{
+    margin-top: 8vh;
+}
+
+.experience-list{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.experience-item{
+    display: grid;
+    grid-template-columns: 3fr 2fr auto;
+    align-items: center;
+    gap: 64px;
+    padding: clamp(18px, calc(5.5vh - 24px), 60px) 5%;
+    border-top: 1px solid var(--line);
+}
+
+.experience-item:last-child{
+    border-bottom: 1px solid var(--line);
+}
+
+.experience-item:hover{
+    background-color: var(--soft);
+}
+
+.experience-item > *{
+    transition: transform .3s ease;
+}
+
+.experience-item:hover > *{
+    transform: translateX(12px);
+}
+
+.experience-item:hover > .experience-tags{
+    transform: translateX(-12px);
+}
+
+.experience-company{
+    font-size: clamp(26px, calc(5vh - 10px), 48px);
+    letter-spacing: -.02em;
+}
+
+.experience-date{
+    margin-top: 8px;
+    font-size: clamp(16px, 1.9vh, 21px);
+    color: var(--muted);
+}
+
+.experience-date::before{
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+.experience-role{
+    font-size: clamp(18px, calc(2.6vh - 3px), 26px);
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+.experience-tags{
+    display: flex;
+    gap: 10px;
+    min-width: 250px;
+    justify-content: flex-end;
+}
+
+.experience-tags span:not(.sr-only){
+    padding: 7px 16px;
+    border-radius: 999px;
+    background-color: var(--soft);
+    font-size: clamp(15px, 1.7vh, 19px);
+    white-space: nowrap;
+    transition: background-color .2s, color .2s;
+}
+
+.experience-item:hover .experience-tags span:not(.sr-only){
+    background-color: var(--accent);
+    color: var(--on-accent);
+}
+
+.experience-company{
+    transition: color .2s;
+}
+
+.experience-item:hover .experience-company{
+    color: var(--accent);
+}
+
+@media (max-width: 900px){
+    .experience-header{
+        font-size: 26px;
+    }
+
+    .experience-role{
+        font-size: 16px;
+    }
+
+    .experience-item{
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 20px 5%;
+    }
+
+    .experience-company{
+        font-size: 22px;
+    }
+
+    .experience-tags{
+        min-width: 0;
+        justify-content: flex-start;
+    }
+}

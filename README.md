@@ -28,14 +28,14 @@
 <!-- 1º Semestre -->
 <hr>
 <div align="center">
- <h1>1º Semestre • 1/2024</h1>
+ <h1>1º Semestre • 1/2024 • Cliente: CADI</h1>
 </div>
 
 <div align="center">
   <h3><a href="https://github.com/LuizHRFerreira/scientific-calculator" target="_blank">Calculadora Científica</a></h3>
   <p><i>Aplicação em terminal desenvolvida para executar operações matemáticas, conversões numéricas e validações de entrada, evoluindo de VisualG para TypeScript ao longo das sprints.</i></p>
   <br>
-  <img src="assets/1_semestre/calculadora-cientifica-demo.gif" alt="Demonstração da Calculadora Científica" style="width:80%; max-width:700px; border-radius: 8px; border: 1px solid #555;">
+  <img src="assets/calculadora-cientifica/calculadora-cientifica-demo.gif" alt="Demonstração da Calculadora Científica" style="width:80%; max-width:700px; border-radius: 8px; border: 1px solid #555;">
   <br>
   <p>
     <a href="https://github.com/LuizHRFerreira/scientific-calculator" target="_blank">
@@ -60,11 +60,11 @@
   </p>
 
   <p align="justify">
-    O projeto foi desenvolvido pela equipe <b>Steam Ducks</b>, formada por nove integrantes (Alexander Silva, Carlos Daniel, Isabelly Sousa, Lucas Acosta, Matheus Barbosa, Rafaella Cruz, Samuel Prado, Theo da Rosa e eu) e organizada segundo o Scrum. Meu papel na equipe foi o de <b>desenvolvedor</b>.
+    O projeto foi desenvolvido pela equipe <a href="https://github.com/Steam-Ducks" target="_blank" rel="noopener"><b>Steam Ducks</b></a>, formada por nove integrantes (Alexander Silva, Carlos Daniel, Isabelly Sousa, Lucas Acosta, Matheus Barbosa, Rafaella Cruz, Samuel Prado, Theo da Rosa e eu) e organizada segundo o Scrum. Meu papel na equipe foi o de <b>desenvolvedor</b>.
   </p>
 
   <div align="center">
-    <img src="assets/1_semestre/tecnologias.png" alt="Tecnologias utilizadas no projeto" style="border-radius: 20px">
+    <img src="assets/calculadora-cientifica/tecnologias.png" alt="Tecnologias utilizadas no projeto" style="border-radius: 20px">
   </div>
 
   <div align="center">
@@ -87,7 +87,7 @@
 
   <div align="center">
     <p><b>Exemplo visual</b></p>
-    <img src="assets/1_semestre/calculadora-cientifica-validacao-divisao.png" alt="Validação de entrada na operação de divisão">
+    <img src="assets/calculadora-cientifica/calculadora-cientifica-validacao-divisao.png" alt="Validação de entrada na operação de divisão">
   </div>
 
   <p align="justify">
@@ -248,14 +248,14 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
 <!-- 2º Semestre -->
 <hr>
 <div align="center">
- <h1>2º Semestre • 2/2024</h1>
+ <h1>2º Semestre • 2/2024 • Cliente: CADI</h1>
 </div>
 
 <div align="center">
   <h3><a href="https://github.com/LuizHRFerreira/pacer-assessment-system" target="_blank">PACER Assessment System</a></h3>
   <p><i>Sistema desktop desenvolvido para apoiar a avaliação de integrantes de equipe com base em critérios definidos pelo administrador, incluindo autenticação, gestão de grupos, critérios e relatórios.</i></p>
   <br>
-  <img src="assets/2_semestre/pacer-tela-principal.png" alt="Tela principal do PACER Assessment System" style="width:80%; max-width:700px; border-radius: 8px; border: 1px solid #555;">
+  <img src="assets/pacer/pacer-tela-principal.png" alt="Tela principal do PACER Assessment System" style="width:80%; max-width:700px; border-radius: 8px; border: 1px solid #555;">
   <br>
   <p>
     <a href="https://github.com/LuizHRFerreira/pacer-assessment-system" target="_blank">
@@ -280,11 +280,11 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
   </p>
 
   <p align="justify">
-    A equipe <b>Steam Ducks</b> contou com nove integrantes neste semestre (Alexander Silva, Carlos Daniel, Isabelly Sousa, Lucas Acosta, Matheus Barbosa, Rafaella Cruz, Samuel Prado, Theo da Rosa e eu), organizados segundo o Scrum. Meu papel na equipe foi o de <b>Product Owner</b>.
+    A equipe <a href="https://github.com/Steam-Ducks" target="_blank" rel="noopener"><b>Steam Ducks</b></a> contou com nove integrantes neste semestre (Alexander Silva, Carlos Daniel, Isabelly Sousa, Lucas Acosta, Matheus Barbosa, Rafaella Cruz, Samuel Prado, Theo da Rosa e eu), organizados segundo o Scrum. Meu papel na equipe foi o de <b>Product Owner</b>.
   </p>
 
   <div align="center">
-    <img src="assets/2_semestre/tecnologias.png" alt="Tecnologias utilizadas no projeto" style="border-radius: 20px">
+    <img src="assets/pacer/tecnologias.png" alt="Tecnologias utilizadas no projeto" style="border-radius: 20px">
   </div>
 
   <div align="center">
@@ -307,7 +307,7 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
 
   <div align="center">
     <p><b>Exemplo visual</b></p>
-    <img src="assets/2_semestre/pacer-burndown.png" alt="Gráfico de burndown do projeto PACER">
+    <img src="assets/pacer/pacer-burndown.png" alt="Gráfico de burndown do projeto PACER">
   </div>
 
   <p align="justify">
@@ -316,7 +316,7 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
 
   <div align="center">
     <p><b>Exemplo visual</b></p>
-    <img src="assets/2_semestre/pacer-documentacao.png" alt="Documentação do projeto PACER">
+    <img src="assets/pacer/pacer-documentacao.png" alt="Documentação do projeto PACER">
   </div>
 
   <div align="center">
@@ -473,14 +473,14 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
 <!-- 3º Semestre -->
 <hr>
 <div align="center">
- <h1>3º Semestre • 1/2025</h1>
+ <h1>3º Semestre • 1/2025 • Cliente: Altave</h1>
 </div>
 
 <div align="center">
   <h3><a href="https://github.com/LuizHRFerreira/point-system" target="_blank">Pontual - Sistema de Ponto</a></h3>
   <p><i>Aplicação web desenvolvida para monitorar as horas trabalhadas de funcionários de empresas terceirizadas, com cadastros, relatórios e dashboards interativos.</i></p>
   <br>
-  <img src="assets/3_semestre/pontual.gif" alt="Demonstração do projeto Pontual" style="width:80%; max-width:700px; border-radius: 8px; border: 1px solid #555;">
+  <img src="assets/pontual/pontual.gif" alt="Demonstração do projeto Pontual" style="width:80%; max-width:700px; border-radius: 8px; border: 1px solid #555;">
   <br>
   <p>
     <a href="https://github.com/LuizHRFerreira/point-system" target="_blank">
@@ -505,11 +505,11 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
   </p>
 
   <p align="justify">
-    Neste semestre, a equipe <b>Steam Ducks</b> teve oito integrantes (Alexander Silva, Carlos Daniel, Felipe Reis, Isabelly Sousa, Lucas Acosta, Rafaella Cruz, Samuel Prado e eu), organizados segundo o Scrum. Meu papel na equipe foi o de <b>desenvolvedor</b>.
+    Neste semestre, a equipe <a href="https://github.com/Steam-Ducks" target="_blank" rel="noopener"><b>Steam Ducks</b></a> teve oito integrantes (Alexander Silva, Carlos Daniel, Felipe Reis, Isabelly Sousa, Lucas Acosta, Rafaella Cruz, Samuel Prado e eu), organizados segundo o Scrum. Meu papel na equipe foi o de <b>desenvolvedor</b>.
   </p>
 
   <div align="center">
-    <img src="assets/3_semestre/tecnologias.png" alt="Tecnologias utilizadas no projeto" style="border-radius: 20px">
+    <img src="assets/pontual/tecnologias.png" alt="Tecnologias utilizadas no projeto" style="border-radius: 20px">
   </div>
 
   <div align="center">
@@ -536,7 +536,7 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
 
   <div align="center">
     <p><b>Exemplo visual</b></p>
-    <img src="assets/3_semestre/cadastro_empregado.gif" alt="Cadastro de funcionário com upload de foto">
+    <img src="assets/pontual/cadastro_empregado.gif" alt="Cadastro de funcionário com upload de foto">
   </div>
 
   <p align="justify">
@@ -545,7 +545,7 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
 
   <div align="center">
     <p><b>Exemplo visual</b></p>
-    <img src="assets/3_semestre/registro_de_ponto.gif" alt="Inclusão de um registro de ponto na folha">
+    <img src="assets/pontual/registro_de_ponto.gif" alt="Inclusão de um registro de ponto na folha">
   </div>
 
   <div align="center">
@@ -726,14 +726,14 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
 <!-- 4º Semestre -->
 <hr>
 <div align="center">
- <h1>4º Semestre • 2/2025</h1>
+ <h1>4º Semestre • 2/2025 • Cliente: Prefeitura de São José dos Campos</h1>
 </div>
 
 <div align="center">
   <h3><a href="https://github.com/LuizHRFerreira/traffic-monitoring-system" target="_blank">Tráfegou - Monitoramento de Tráfego Inteligente</a></h3>
   <p><i>Aplicação web full stack desenvolvida para monitorar indicadores de mobilidade urbana, classificar regiões por níveis de tráfego e apoiar a gestão de alertas e protocolos de ação.</i></p>
   <br>
-  <img src="assets/4_semestre/trafegou-dashboard-principal.png" alt="Dashboard principal do projeto Tráfegou" style="width:80%; max-width:700px; border-radius: 8px; border: 1px solid #555;">
+  <img src="assets/trafegou/trafegou-dashboard-principal.png" alt="Dashboard principal do projeto Tráfegou" style="width:80%; max-width:700px; border-radius: 8px; border: 1px solid #555;">
   <br>
   <p>
     <a href="https://github.com/LuizHRFerreira/traffic-monitoring-system" target="_blank">
@@ -758,11 +758,11 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
   </p>
 
   <p align="justify">
-    A equipe <b>Steam Ducks</b> manteve os mesmos oito integrantes do semestre anterior, organizados segundo o Scrum. Meu papel na equipe foi o de <b>desenvolvedor</b>.
+    A equipe <a href="https://github.com/Steam-Ducks" target="_blank" rel="noopener"><b>Steam Ducks</b></a> manteve os mesmos oito integrantes do semestre anterior, organizados segundo o Scrum. Meu papel na equipe foi o de <b>desenvolvedor</b>.
   </p>
 
   <div align="center">
-    <img src="assets/4_semestre/tecnologias.png" alt="Tecnologias utilizadas no projeto" style="border-radius: 20px">
+    <img src="assets/trafegou/tecnologias.png" alt="Tecnologias utilizadas no projeto" style="border-radius: 20px">
   </div>
 
   <div align="center">
@@ -785,7 +785,7 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
 
   <div align="center">
     <p><b>Exemplo visual</b></p>
-    <img src="assets/4_semestre/trafegou-admin-usuarios.png" alt="Tela administrativa de usuários e cargos">
+    <img src="assets/trafegou/trafegou-admin-usuarios.png" alt="Tela administrativa de usuários e cargos">
   </div>
 
   <p align="justify">
@@ -794,7 +794,7 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
 
   <div align="center">
     <p><b>Exemplo visual</b></p>
-    <img src="assets/4_semestre/trafegou-indicadores.png" alt="Indicadores e níveis de tráfego por região">
+    <img src="assets/trafegou/trafegou-indicadores.png" alt="Indicadores e níveis de tráfego por região">
   </div>
 
   <p align="justify">
@@ -974,14 +974,14 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
 <!-- 5º Semestre -->
 <hr>
 <div align="center">
- <h1>5º Semestre • 1/2026</h1>
+ <h1>5º Semestre • 1/2026 • Cliente: SIATT</h1>
 </div>
 
 <div align="center">
   <h3><a href="https://github.com/LuizHRFerreira/strategic-cost-analytics" target="_blank">SCAR - Sistema de Controle e Autonomia de Recursos</a></h3>
   <p><i>Solução analítica desenvolvida para a SIATT, com Data Warehouse que integra dados de ERP e PLM para consolidar custos de materiais e horas técnicas por projeto e programa, apoiando o acompanhamento orçamentário e a tomada de decisão.</i></p>
   <br>
-  <img src="assets/5_semestre/scar-dashboard-principal.png" alt="Dashboard principal do projeto SCAR" style="width:80%; max-width:700px; border-radius: 8px; border: 1px solid #555;">
+  <img src="assets/scar/scar-dashboard-principal.png" alt="Dashboard principal do projeto SCAR" style="width:80%; max-width:700px; border-radius: 8px; border: 1px solid #555;">
   <br>
   <p>
     <a href="https://github.com/LuizHRFerreira/strategic-cost-analytics" target="_blank">
@@ -1010,11 +1010,11 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
   </p>
 
   <p align="justify">
-    A equipe <b>Steam Ducks</b> teve oito integrantes (Alexander Silva, Carlos Daniel, Felipe Reis, Isabelly Sousa, Mariana Oliveira, Rafaella Cruz, Samuel Prado e eu), organizados segundo o Scrum. Meu papel na equipe foi o de <b>Product Owner</b> e, na distribuição das frentes de DevOps, fiquei responsável pela de <b>rastreabilidade de requisitos</b>.
+    A equipe <a href="https://github.com/Steam-Ducks" target="_blank" rel="noopener"><b>Steam Ducks</b></a> teve oito integrantes (Alexander Silva, Carlos Daniel, Felipe Reis, Isabelly Sousa, Mariana Oliveira, Rafaella Cruz, Samuel Prado e eu), organizados segundo o Scrum. Meu papel na equipe foi o de <b>Product Owner</b> e, na distribuição das frentes de DevOps, fiquei responsável pela de <b>rastreabilidade de requisitos</b>.
   </p>
 
   <div align="center">
-    <img src="assets/5_semestre/tecnologias.png" alt="Tecnologias utilizadas no projeto" style="border-radius: 20px">
+    <img src="assets/scar/tecnologias.png" alt="Tecnologias utilizadas no projeto" style="border-radius: 20px">
   </div>
 
   <div align="center">
@@ -1037,7 +1037,7 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
 
   <div align="center">
     <p><b>Exemplo visual</b></p>
-    <img src="assets/5_semestre/scar-perguntas-cliente.png" alt="Documento de perguntas e respostas com o cliente">
+    <img src="assets/scar/scar-perguntas-cliente.png" alt="Documento de perguntas e respostas com o cliente">
   </div>
 
   <p align="justify">
@@ -1046,7 +1046,7 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
 
   <div align="center">
     <p><b>Trecho da especificação (Tela 2: Dashboard principal)</b></p>
-    <img src="assets/5_semestre/scar-wireframe-dashboard.png" alt="Wireframe do dashboard principal do SCAR">
+    <img src="assets/scar/scar-wireframe-dashboard.png" alt="Wireframe do dashboard principal do SCAR">
   </div>
 
   <p align="justify">
@@ -1055,7 +1055,7 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
 
   <div align="center">
     <p><b>Trecho do backlog (User Story 01: Autenticar no sistema)</b></p>
-    <img src="assets/5_semestre/scar-backlog.png" alt="Product backlog do projeto SCAR">
+    <img src="assets/scar/scar-backlog.png" alt="Product backlog do projeto SCAR">
   </div>
 
   <h3>⚙️ DevOps: rastreabilidade de requisitos</h3>
@@ -1079,7 +1079,7 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
 
   <div align="center">
     <p><b>User story e tasks vinculadas ao requisito FR02 no Jira</b></p>
-    <img src="assets/5_semestre/scar-jira-reqtrack2.png" alt="Rastreabilidade de requisitos no Jira">
+    <img src="assets/scar/scar-jira-reqtrack2.png" alt="Rastreabilidade de requisitos no Jira">
   </div>
 
   <div align="center">

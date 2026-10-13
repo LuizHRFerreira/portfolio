@@ -1,0 +1,136 @@
+.title{
+    height: var(--block-h);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 1fr auto;
+    gap: 24px 40px;
+    padding: 8px 5% 5vh;
+}
+
+.title-image{
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    width: min(22vw, 36vh);
+    aspect-ratio: 6 / 7;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: var(--soft);
+}
+
+.title-image img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+.title-text{
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: end;
+    margin: 0;
+    font-size: min(10.5vw, 24vh);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -.05em;
+}
+
+/* cada linha do título sobe de trás de uma máscara */
+.js .title-text.fade-in{
+    opacity: 1;
+    transform: none;
+}
+
+.title-line{
+    display: block;
+    overflow: hidden;
+    padding-bottom: .14em;
+    margin-bottom: -.14em;
+}
+
+.title-line > span{
+    display: block;
+}
+
+.title-dot,
+.title-accent{
+    color: var(--accent);
+}
+
+.js .title-line > span{
+    transform: translateY(115%);
+    transition: transform .9s cubic-bezier(.2, .8, .2, 1);
+}
+
+.js .title-line:nth-child(2) > span{
+    transition-delay: .12s;
+}
+
+.js .title-text.visible .title-line > span{
+    transform: none;
+}
+
+.js .title-image.fade-in{
+    transform: scale(.88);
+}
+
+.js .title-image.fade-in.visible{
+    transform: none;
+}
+
+.title-image img{
+    transition: transform .6s ease;
+}
+
+.title-image:hover img{
+    transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce){
+    .js .title-line > span{
+        transform: none;
+        transition: none;
+    }
+}
+
+.title-intro{
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    justify-self: end;
+    max-width: 290px;
+    padding-bottom: 1.5vw;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: right;
+}
+
+@media (max-width: 900px){
+    .title{
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr auto auto;
+        gap: 20px;
+    }
+
+    .title-image{
+        grid-column: 1;
+        width: min(46vw, 30vh);
+    }
+
+    .title-text{
+        grid-row: 2;
+        font-size: 12vw;
+    }
+
+    .title-intro{
+        grid-column: 1;
+        grid-row: 3;
+        justify-self: start;
+        max-width: none;
+        padding-bottom: 0;
+        text-align: left;
+    }
+}

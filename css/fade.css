@@ -1,0 +1,20 @@
+.js .fade-in{
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .8s ease, transform .8s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* --i é a posição do elemento dentro do bloco: cada um entra um pouco depois do anterior */
+.js .fade-in.visible{
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+@media (prefers-reduced-motion: reduce){
+    .js .fade-in{
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
