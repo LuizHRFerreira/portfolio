@@ -49,7 +49,7 @@
 
 .history-label{
     margin-top: 12px;
-    max-width: 280px;
+    max-width: 320px;
     font-size: clamp(16px, 2vh, 20px);
     line-height: 1.5;
     color: var(--muted);
