@@ -3,7 +3,6 @@ document.documentElement.classList.add("js");
 document.addEventListener("DOMContentLoaded", () => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // numera os elementos de cada bloco para a entrada em sequência
     document.querySelectorAll("section, footer").forEach((block) => {
         block.querySelectorAll(".fade-in").forEach((el, i) => el.style.setProperty("--i", i));
     });
@@ -20,9 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
         requestAnimationFrame(step);
     };
 
-    // observa o bloco (que não se move), não cada elemento: assim o deslocamento
-    // da própria animação não tira o elemento da tela e a animação se repete
-    // toda vez que o bloco volta a aparecer
+    // observa o bloco, não o elemento, para a animação se repetir
     const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
             const block = entry.target;
@@ -33,7 +30,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 block.querySelectorAll("[data-count]").forEach(countUp);
             }
         });
-    // vale quando o bloco cruza a faixa central da tela, por mais alto que ele seja
     }, { rootMargin: "-20% 0px -20% 0px" });
 
     document.querySelectorAll("section, footer").forEach((block) => observer.observe(block));

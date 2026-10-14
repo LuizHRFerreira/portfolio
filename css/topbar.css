@@ -48,7 +48,6 @@
     transition: color .2s;
 }
 
-/* sublinhado que cresce a partir da esquerda */
 .topbar-links a::after{
     content: "";
     position: absolute;
@@ -81,7 +80,6 @@
     }
 }
 
-/* celular: nome à esquerda, botão "Menu" à direita e os links num painel que abre */
 @media (max-width: 900px){
     .topbar{
         grid-template-columns: 1fr auto;

@@ -66,7 +66,6 @@
     fill: currentColor;
 }
 
-/* o envelope é desenhado em linha, não preenchido */
 .contact-icon-line{
     fill: none;
     stroke: currentColor;
@@ -100,7 +99,6 @@
 }
 
 @media (max-width: 900px){
-    /* o contato fecha a página ocupando a tela inteira */
     .contact{
         min-height: var(--block-h);
         padding: 56px 5% 28px;

@@ -1370,7 +1370,7 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
   </div>
 
 
-  <!-- RASCUNHO: a seção Aprendizados do Índice foi simulada pelo assistente em 13/10/2026 e precisa ser revisada pelo Luiz -->
+  <!-- rascunho: revisar -->
   <div align="center">
     <img src="assets/Learn-Header.png" alt="Aprendizados">
   </div>

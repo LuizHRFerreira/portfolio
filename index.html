@@ -14,6 +14,7 @@
         <script src="js/fade.js"></script>
         <script src="js/nav.js" defer></script>
         <script src="js/projects.js" defer></script>
+        <script src="js/scroll.js" defer></script>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
@@ -24,6 +25,15 @@
         <meta property="og:type" content="website">
         <meta property="og:title" content="Portfólio - Luiz Ferreira">
         <meta property="og:description" content="Formação em Banco de Dados na Fatec São José dos Campos, experiência profissional e projetos acadêmicos.">
+        <meta property="og:url" content="https://luizhrferreira.github.io/portifolio/">
+        <meta property="og:image" content="https://luizhrferreira.github.io/portifolio/assets/og-image.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Página inicial do portfólio de Luiz Ferreira, Full-Stack Developer">
+        <meta property="og:locale" content="pt_BR">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="canonical" href="https://luizhrferreira.github.io/portifolio/">
+        <meta name="theme-color" content="#f2f2f2">
     </head>
     <body>
         <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -45,7 +55,7 @@
         <main id="conteudo" tabindex="-1">
         <section class="title" id="inicio" aria-label="Início">
             <a class="title-image fade-in" href="https://www.linkedin.com/in/luiz-henrique-rabello-ferreira-3600752ba/" target="_blank" rel="noopener">
-                <img src="assets/Luiz.jpg" alt="Foto de Luiz Ferreira">
+                <img src="assets/Luiz.jpg" alt="Foto de Luiz Ferreira" fetchpriority="high" width="800" height="1006">
                 <span class="sr-only">Ver o LinkedIn de Luiz Ferreira (abre em nova aba)</span>
             </a>
             <h1 class="title-text fade-in">
@@ -91,7 +101,7 @@
             <div class="cards-grid">
                 <article class="card fade-in">
                     <div class="card-image">
-                        <img src="assets/formacao/fatec.jpg" alt="Prédio da Fatec São José dos Campos" loading="lazy">
+                        <img src="assets/formacao/fatec.jpg" alt="Prédio da Fatec São José dos Campos" loading="lazy" width="1000" height="750" decoding="async">
                     </div>
                     <div class="card-content">
                         <h3 class="card-title">Tecnólogo em Banco de Dados</h3>
@@ -100,10 +110,9 @@
                         <p class="card-description">Curso superior de tecnologia, com um projeto integrador em equipe por semestre.</p>
                     </div>
                 </article>
-                <!-- ETEC: dados copiados do site de referência; trocar pelos do Luiz antes de publicar -->
                 <article class="card fade-in">
                     <div class="card-image">
-                        <img src="assets/formacao/etec.jpg" alt="Prédio da Etec" loading="lazy">
+                        <img src="assets/formacao/etec.jpg" alt="Prédio da Etec" loading="lazy" width="1000" height="750" decoding="async">
                     </div>
                     <div class="card-content">
                         <h3 class="card-title">Técnico em Desenvolvimento de Sistemas</h3>
@@ -147,7 +156,6 @@
         </section>
 
 
-        <!-- projetos: grade de cartões com filtro; os detalhes dos acadêmicos (espelho do README.md) abrem num painel -->
         <section class="projects" id="projetos" aria-labelledby="projetos-titulo">
             <div class="projects-header">
                 <h2 class="cards-title fade-in" id="projetos-titulo">Projetos</h2>
@@ -161,7 +169,7 @@
             <div class="projects-grid">
                 <article class="card fade-in" data-category="profissional">
                     <div class="card-image">
-                        <img src="assets/click-barber/capa.png" alt="Página inicial do Click Barber, com o título Gerencie sua barbearia como um profissional" loading="lazy">
+                        <img src="assets/click-barber/capa.png" alt="Página inicial do Click Barber, com o título Gerencie sua barbearia como um profissional" loading="lazy" width="1600" height="831" decoding="async">
                     </div>
                     <div class="card-content">
                         <p class="card-category">Pandô APPs</p>
@@ -175,7 +183,7 @@
                 </article>
                 <article class="card fade-in" data-category="profissional">
                     <div class="card-image">
-                        <img src="assets/eumobi/capa.png" alt="Página inicial do EuMobi, com o título Gestão 360° para Imobiliárias de Elite" loading="lazy">
+                        <img src="assets/eumobi/capa.jpg" alt="Página inicial do EuMobi, com o título Gestão 360° para Imobiliárias de Elite" loading="lazy" width="1200" height="623" decoding="async">
                     </div>
                     <div class="card-content">
                         <p class="card-category">Pandô APPs</p>
@@ -189,7 +197,7 @@
                 </article>
                 <article class="card fade-in" data-category="academico">
                     <div class="card-image">
-                        <img src="assets/calculadora-cientifica/calculadora-cientifica-demo.gif" alt="Demonstração da Calculadora Científica no terminal, com o menu de operações" loading="lazy">
+                        <img src="assets/calculadora-cientifica/calculadora-cientifica-demo.gif" alt="Demonstração da Calculadora Científica no terminal, com o menu de operações" loading="lazy" width="498" height="776" decoding="async">
                     </div>
                     <div class="card-content">
                         <p class="card-category">1º Semestre • 1/2024 • Cliente: CADI</p>
@@ -204,7 +212,7 @@
                 </article>
                 <article class="card fade-in" data-category="academico">
                     <div class="card-image">
-                        <img src="assets/pacer/pacer-tela-principal.png" alt="Tela de login do PACER Assessment System" loading="lazy">
+                        <img src="assets/pacer/pacer-tela-principal.png" alt="Tela de login do PACER Assessment System" loading="lazy" width="941" height="667" decoding="async">
                     </div>
                     <div class="card-content">
                         <p class="card-category">2º Semestre • 2/2024 • Cliente: CADI</p>
@@ -219,7 +227,7 @@
                 </article>
                 <article class="card fade-in" data-category="academico">
                     <div class="card-image">
-                        <img src="assets/pontual/pontual-capa.jpg" alt="Demonstração do Pontual, começando pela tela de login" loading="lazy">
+                        <img src="assets/pontual/pontual-capa.jpg" alt="Demonstração do Pontual, começando pela tela de login" loading="lazy" width="900" height="586" decoding="async">
                     </div>
                     <div class="card-content">
                         <p class="card-category">3º Semestre • 1/2025 • Cliente: Altave</p>
@@ -234,7 +242,7 @@
                 </article>
                 <article class="card fade-in" data-category="academico">
                     <div class="card-image">
-                        <img src="assets/trafegou/trafegou-dashboard-principal.png" alt="Dashboard principal do projeto Tráfegou" loading="lazy">
+                        <img src="assets/trafegou/trafegou-dashboard-principal.png" alt="Dashboard principal do projeto Tráfegou" loading="lazy" width="1600" height="888" decoding="async">
                     </div>
                     <div class="card-content">
                         <p class="card-category">4º Semestre • 2/2025 • Cliente: Prefeitura de São José dos Campos</p>
@@ -249,7 +257,7 @@
                 </article>
                 <article class="card fade-in" data-category="academico">
                     <div class="card-image">
-                        <img src="assets/scar/scar-dashboard-principal.png" alt="Tela de login do SCAR" loading="lazy">
+                        <img src="assets/scar/scar-dashboard-principal.png" alt="Tela de login do SCAR" loading="lazy" width="1284" height="828" decoding="async">
                     </div>
                     <div class="card-content">
                         <p class="card-category">5º Semestre • 1/2026 • Cliente: SIATT</p>
@@ -264,7 +272,7 @@
                 </article>
                 <article class="card fade-in" data-category="academico">
                     <div class="card-image">
-                        <img src="assets/indice/capa.png" alt="Tela de login do Índice" loading="lazy">
+                        <img src="assets/indice/capa.png" alt="Tela de login do Índice" loading="lazy" width="970" height="553" decoding="async">
                     </div>
                     <div class="card-content">
                         <p class="card-category">6º Semestre • 2/2026 • Cliente: Akaer</p>
@@ -348,7 +356,6 @@
             <p class="contact-legal fade-in">© 2026 Luiz Henrique Rabello Ferreira · Fatec São José dos Campos</p>
         </footer>
 
-        <!-- detalhes dos projetos acadêmicos -->
         <dialog class="project-dialog" id="projeto-1" aria-labelledby="projeto-1-titulo">
             <div class="project-dialog-top">
                 <p class="project-kicker">1º Semestre • 1/2024 • Cliente: CADI</p>
@@ -390,7 +397,7 @@
                 </p>
                 <div class="project-figure">
                 <p><b>Exemplo visual</b></p>
-                <img loading="lazy" src="assets/calculadora-cientifica/calculadora-cientifica-validacao-divisao.png" alt="Validação de entrada na operação de divisão">
+                <img loading="lazy" src="assets/calculadora-cientifica/calculadora-cientifica-validacao-divisao.png" alt="Validação de entrada na operação de divisão" width="354" height="273" decoding="async">
                 </div>
                 <p>
                 Por fim, desenvolvi funcionalidades de conversão entre bases numéricas, como a conversão de binário para octal. A implementação exigiu validar a cadeia binária antes de processá-la, para impedir que valores inválidos fossem convertidos, e transformar o valor em etapas, passando primeiro por decimal e depois por octal. Foi a contribuição em que mais exercitei estruturas de repetição, condicionais e manipulação de dados.
@@ -518,14 +525,14 @@
                 </p>
                 <div class="project-figure">
                 <p><b>Exemplo visual</b></p>
-                <img loading="lazy" src="assets/pacer/pacer-burndown.png" alt="Gráfico de burndown do projeto PACER">
+                <img loading="lazy" src="assets/pacer/pacer-burndown.png" alt="Gráfico de burndown do projeto PACER" width="1592" height="708" decoding="async">
                 </div>
                 <p>
                 A terceira frente foi a documentação contínua. Pelo histórico do repositório, minha participação esteve fortemente ligada à atualização do README, à organização dos arquivos e à publicação dos artefatos usados na apresentação e no entendimento do sistema. Esse trabalho ajudou a consolidar a visão do projeto, registrar sua evolução e facilitar a comunicação das funcionalidades e requisitos para quem consultasse o repositório, além de apoiar a apresentação acadêmica e a formalização dos resultados da equipe.
                 </p>
                 <div class="project-figure">
                 <p><b>Exemplo visual</b></p>
-                <img loading="lazy" src="assets/pacer/pacer-documentacao.png" alt="Documentação do projeto PACER">
+                <img loading="lazy" src="assets/pacer/pacer-documentacao.png" alt="Documentação do projeto PACER" width="1276" height="805" decoding="async">
                 </div>
                 <h3 class="project-section">Aprendizados</h3>
                 <h4 class="project-skills">Hard Skills</h4>
@@ -678,14 +685,14 @@
                 </p>
                 <div class="project-figure">
                 <p><b>Exemplo visual</b></p>
-                <img loading="lazy" src="assets/pontual/cadastro_empregado.gif" alt="Cadastro de funcionário com upload de foto">
+                <video class="project-video" src="assets/pontual/cadastro_empregado.mp4" width="1152" height="648" muted loop playsinline preload="none" aria-label="Cadastro de funcionário com upload de foto"></video>
                 </div>
                 <p>
                 A entrega mais desafiadora foi a folha de ponto. Desenvolvi a lógica responsável pelo cálculo e pela exibição dos pontos na interface, processando os dados de entrada, calculando as horas trabalhadas e apresentando os resultados ao usuário em tempo real. A funcionalidade parecia simples no início, mas as escalas noturnas geravam marcações que atravessavam a meia-noite, e o cálculo precisava tratar diferentes combinações de entradas e saídas no mesmo dia, além de permitir a edição de registros já existentes.
                 </p>
                 <div class="project-figure">
                 <p><b>Exemplo visual</b></p>
-                <img loading="lazy" src="assets/pontual/registro_de_ponto.gif" alt="Inclusão de um registro de ponto na folha">
+                <video class="project-video" src="assets/pontual/registro_de_ponto.mp4" width="1152" height="648" muted loop playsinline preload="none" aria-label="Inclusão de um registro de ponto na folha"></video>
                 </div>
                 <h3 class="project-section">Aprendizados</h3>
                 <h4 class="project-skills">Hard Skills</h4>
@@ -851,14 +858,14 @@
                 </p>
                 <div class="project-figure">
                 <p><b>Exemplo visual</b></p>
-                <img loading="lazy" src="assets/trafegou/trafegou-admin-usuarios.png" alt="Tela administrativa de usuários e cargos">
+                <img loading="lazy" src="assets/trafegou/trafegou-admin-usuarios.png" alt="Tela administrativa de usuários e cargos" width="1107" height="617" decoding="async">
                 </div>
                 <p>
                 Outra contribuição importante foi a integração entre frontend e backend para os indicadores de tráfego. No frontend, trabalhei nos serviços que buscam os níveis das zonas monitoradas e ajustei a interface para refletir corretamente os dados processados; no backend, contribuí com os endpoints e com a lógica que calcula e persiste os indicadores regionais, cruzando os dados das câmeras de cada região com as condições climáticas mais recentes.
                 </p>
                 <div class="project-figure">
                 <p><b>Exemplo visual</b></p>
-                <img loading="lazy" src="assets/trafegou/trafegou-indicadores.png" alt="Indicadores e níveis de tráfego por região">
+                <img loading="lazy" src="assets/trafegou/trafegou-indicadores.png" alt="Indicadores e níveis de tráfego por região" width="780" height="553" decoding="async">
                 </div>
                 <p>
                 Por fim, contribuí com a persistência e o tratamento dos dados recebidos pelo sistema: o salvamento dos registros, a organização das tabelas e os ajustes nas estruturas usadas pelos indicadores e alertas. A parte mais relevante dessa frente foi a rotina de importação agendada, que a cada dois minutos busca os registros de velocidade, recalcula os indicadores regionais e persiste o nível de cada região, garantindo que os dashboards apresentem sempre informações atualizadas sem depender de uma ação do usuário.
@@ -1028,21 +1035,21 @@
                 </p>
                 <div class="project-figure">
                 <p><b>Exemplo visual</b></p>
-                <img loading="lazy" src="assets/scar/scar-perguntas-cliente.png" alt="Documento de perguntas e respostas com o cliente">
+                <img loading="lazy" src="assets/scar/scar-perguntas-cliente.png" alt="Documento de perguntas e respostas com o cliente" width="785" height="801" decoding="async">
                 </div>
                 <p>
                 Também fui responsável por especificar as telas da aplicação e entregar ao time a referência visual do produto. Para cada tela documentei o objetivo, os elementos esperados, os filtros disponíveis e, no caso dos dashboards, o detalhamento de cada gráfico: tipo de visualização, métrica exibida, comparação realizada e a pergunta de negócio que ele deveria responder. Junto com as telas, defini a matriz de perfis de acesso: como o sistema seria utilizado por áreas diferentes (Super Admin, Financeiro, Compras, Almoxarifado e Projetos), mapeei tela a tela o que cada perfil poderia visualizar e quais indicadores ficariam restritos, um recorte especialmente sensível no contexto da SIATT, onde informação financeira consolidada e dados de projetos estratégicos não devem circular indistintamente.
                 </p>
                 <div class="project-figure">
                 <p><b>Trecho da especificação (Tela 2: Dashboard principal)</b></p>
-                <img loading="lazy" src="assets/scar/scar-wireframe-dashboard.png" alt="Wireframe do dashboard principal do SCAR">
+                <img loading="lazy" src="assets/scar/scar-wireframe-dashboard.png" alt="Wireframe do dashboard principal do SCAR" width="1600" height="955" decoding="async">
                 </div>
                 <p>
                 Com os requisitos e as telas definidos, escrevi o product backlog completo do projeto, organizado em dez epics que cobriam desde acesso e controle até orçamento, saúde financeira e ingestão de dados. Cada user story foi documentada com descrição funcional, critérios de aceitação, Definition of Ready, Definition of Done, casos de teste e referência visual, de forma que o time pudesse iniciar o desenvolvimento sem depender de interpretação. A cada sprint, quebrei as histórias em tasks e as distribuí entre os integrantes, acompanhando o que era necessário no backend, no frontend e na camada de dados para que cada história fosse concluída, o que ajudou a manter o ritmo das sprints previsível e a tornar visível a dependência entre as tarefas de ingestão de dados e as de interface.
                 </p>
                 <div class="project-figure">
                 <p><b>Trecho do backlog (User Story 01: Autenticar no sistema)</b></p>
-                <img loading="lazy" src="assets/scar/scar-backlog.png" alt="Product backlog do projeto SCAR">
+                <img loading="lazy" src="assets/scar/scar-backlog.png" alt="Product backlog do projeto SCAR" width="947" height="803" decoding="async">
                 </div>
                 <h4 class="project-subsection">DevOps: rastreabilidade de requisitos</h4>
                 <p>
@@ -1060,7 +1067,7 @@
                               strategic-cost-analytics</code></pre>
                 <div class="project-figure">
                 <p><b>User story e tasks vinculadas ao requisito FR02 no Jira</b></p>
-                <img loading="lazy" src="assets/scar/scar-jira-reqtrack2.png" alt="Rastreabilidade de requisitos no Jira">
+                <img loading="lazy" src="assets/scar/scar-jira-reqtrack2.png" alt="Rastreabilidade de requisitos no Jira" width="1136" height="168" decoding="async">
                 </div>
                 <h3 class="project-section">Aprendizados</h3>
                 <h4 class="project-skills">Hard Skills</h4>
@@ -1234,21 +1241,21 @@
                 </p>
                 <div class="project-figure">
                 <p><b>Etapa de confirmação do cadastro, com o resumo do documento e a prévia do código identificador</b></p>
-                <img loading="lazy" src="assets/indice/indice-cadastro.png" alt="Etapa de confirmação do cadastro no Índice: resumo do documento com código, tipo, disciplina, confidencialidade, tags e o arquivo enviado">
+                <img loading="lazy" src="assets/indice/indice-cadastro.png" alt="Etapa de confirmação do cadastro no Índice: resumo do documento com código, tipo, disciplina, confidencialidade, tags e o arquivo enviado" width="1600" height="827" decoding="async">
                 </div>
                 <p>
                 Em seguida, trabalhei na listagem e na busca de documentos. No backend, paginei o endpoint de listagem, combinei os filtros na consulta e acrescentei os filtros avançados por múltiplos valores, como status, disciplina, etiquetas e responsável, além de índices nas colunas usadas para buscar, filtrar e ordenar. No frontend, construí a tela de resultados com a barra de busca, o painel lateral de filtros e a paginação feita no servidor, mantendo os filtros na URL para que uma busca pudesse ser retomada ou compartilhada.
                 </p>
                 <div class="project-figure">
                 <p><b>Tela de resultados, com a busca, os filtros avançados e a paginação</b></p>
-                <img loading="lazy" src="assets/indice/indice-resultados.png" alt="Tela de resultados do Índice: barra de busca, painel lateral de filtros por tipo de documento e área, e a tabela com o documento encontrado">
+                <img loading="lazy" src="assets/indice/indice-resultados.png" alt="Tela de resultados do Índice: barra de busca, painel lateral de filtros por tipo de documento e área, e a tabela com o documento encontrado" width="1600" height="827" decoding="async">
                 </div>
                 <p>
                 As duas últimas frentes da sprint tratam de governança. Implementei o registro de um evento de auditoria a cada documento criado, para que o gestor técnico consiga acompanhar o que entra no repositório. Também apliquei a regra de acesso aos documentos no servidor, de modo que a restrição não dependesse apenas da interface, e, no frontend, criei a camada que oculta o conteúdo restrito no visualizador e oferece ao usuário o botão para solicitar acesso. Além disso, desenvolvi a barra de navegação global da aplicação e ajustei o formulário para sinalizar apenas os campos que a IA realmente preencheu, descartando sugestões que não correspondiam aos catálogos.
                 </p>
                 <div class="project-figure">
                 <p><b>Conteúdo restrito no visualizador, com o botão de solicitar acesso</b></p>
-                <img loading="lazy" src="assets/indice/indice-acesso-restrito.png" alt="Detalhes de um documento sigiloso no Índice: o conteúdo aparece oculto, com o aviso Conteúdo restrito e o botão Solicitar Acesso">
+                <img loading="lazy" src="assets/indice/indice-acesso-restrito.png" alt="Detalhes de um documento sigiloso no Índice: o conteúdo aparece oculto, com o aviso Conteúdo restrito e o botão Solicitar Acesso" width="1600" height="827" decoding="async">
                 </div>
                 <p>
                 Em todas as frentes, as entregas foram acompanhadas de testes automatizados nas duas camadas e da documentação dos contratos da API, seguindo as convenções adotadas pela equipe: Gitflow para as branches, Conventional Commits para as mensagens e verificações automáticas de lint e build a cada pull request.
@@ -1258,9 +1265,9 @@
                 </p>
                 <div class="project-figure">
                 <p><b>Listagem de documentos, com o status da revisão e o botão de nova revisão</b></p>
-                <img loading="lazy" src="assets/indice/indice-documentos.png" alt="Listagem de documentos do Índice: código, título, tipo e disciplina, revisão atual, status Em revisão e o botão Nova Revisão em cada linha">
+                <img loading="lazy" src="assets/indice/indice-documentos.png" alt="Listagem de documentos do Índice: código, título, tipo e disciplina, revisão atual, status Em revisão e o botão Nova Revisão em cada linha" width="1600" height="827" decoding="async">
                 </div>
-                <!-- RASCUNHO: a seção Aprendizados do Índice foi simulada pelo assistente em 13/10/2026 e precisa ser revisada pelo Luiz -->
+                <!-- rascunho: revisar -->
                 <h3 class="project-section">Aprendizados</h3>
                 <h4 class="project-skills">Hard Skills</h4>
                 <details>

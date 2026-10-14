@@ -37,7 +37,6 @@
     letter-spacing: -.05em;
 }
 
-/* cada linha do título sobe de trás de uma máscara */
 .js .title-text.fade-in{
     opacity: 1;
     transform: none;
@@ -108,7 +107,6 @@
     text-align: right;
 }
 
-/* celular: foto, título e saudação empilhados no meio da tela */
 @media (max-width: 900px){
     .title{
         display: flex;

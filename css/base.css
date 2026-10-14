@@ -6,7 +6,6 @@ html{
     scroll-padding-top: var(--topbar-h);
 }
 
-/* tema claro (padrão) e escuro; hoje só o bloco de contato usa o escuro */
 html,
 [data-theme="light"]{
     --bg: #f2f2f2;
@@ -28,7 +27,6 @@ html,
     --faint: #b0b0b0;
     --line: #5a5a5a;
     --soft: #444;
-    /* o vermelho da paleta não tem contraste no fundo escuro; aqui entra um tom mais claro */
     --accent: #ef3340;
 }
 
@@ -43,7 +41,6 @@ p{
     margin: 0;
 }
 
-/* visível só para leitores de tela */
 .sr-only{
     position: absolute;
     width: 1px;
@@ -56,7 +53,6 @@ p{
     border: 0;
 }
 
-/* aparece ao receber foco pelo teclado */
 .skip-link{
     position: fixed;
     top: 8px;
@@ -107,7 +103,10 @@ main:focus{
     vertical-align: middle;
 }
 
-/* cada bloco ocupa a tela inteira abaixo da topbar e o scroll encaixa nele */
+html.paging{
+    scroll-snap-type: none;
+}
+
 section,
 footer{
     background-color: var(--bg);
@@ -127,7 +126,6 @@ footer{
 @media (max-width: 900px){
     html{
         --topbar-h: 56px;
-        /* no celular a página rola normalmente: os blocos têm a altura do conteúdo */
         scroll-snap-type: none;
     }
 
