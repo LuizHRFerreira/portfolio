@@ -36,16 +36,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    document.querySelectorAll('.projects-grid .card[data-category="profissional"]').forEach((card) => {
-        const link = card.querySelector(".card-links a");
-        if (!link) return;
-        card.classList.add("card-clickable");
-        card.addEventListener("click", (event) => {
-            if (event.target.closest("a, button")) return;
-            window.open(link.href, "_blank", "noopener");
-        });
-    });
-
     document.querySelectorAll(".project-dialog").forEach((dialog) => {
         dialog.querySelector(".project-dialog-close").addEventListener("click", () => dialog.close());
         dialog.addEventListener("close", () => dialog.querySelectorAll("video").forEach((video) => video.pause()));
