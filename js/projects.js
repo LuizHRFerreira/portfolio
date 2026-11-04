@@ -2,14 +2,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const filters = document.querySelectorAll(".projects-filter");
     const cards = document.querySelectorAll(".projects-grid .card");
 
-    filters.forEach((filter) => {
-        filter.addEventListener("click", () => {
-            filters.forEach((other) => other.setAttribute("aria-pressed", other === filter));
-            cards.forEach((card) => {
-                card.hidden = filter.dataset.filter !== "todos" && card.dataset.category !== filter.dataset.filter;
-            });
+    const applyFilter = (filter) => {
+        filters.forEach((other) => other.setAttribute("aria-pressed", other === filter));
+        cards.forEach((card) => {
+            card.hidden = filter.dataset.filter !== "todos" && card.dataset.category !== filter.dataset.filter;
         });
-    });
+    };
+
+    filters.forEach((filter) => filter.addEventListener("click", () => applyFilter(filter)));
+    applyFilter(document.querySelector('.projects-filter[aria-pressed="true"]') || filters[0]);
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
