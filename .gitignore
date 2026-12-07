@@ -1,3 +1,2 @@
-# Documentos do TG (rascunhos/modelos) — não versionar, exceto o fonte LaTeX do Overleaf
-docs/*
-!docs/overleaf/
+# Documentos do TG (rascunhos/modelos) — não versionar
+docs/
