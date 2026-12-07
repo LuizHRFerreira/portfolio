@@ -1347,6 +1347,11 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
     <img src="assets/indice/indice-resultados.png" alt="Tela de resultados do Índice: barra de busca, painel lateral de filtros por tipo de documento e área, e a tabela com o documento encontrado">
   </div>
 
+  <div align="center">
+    <p><b>Exemplo visual</b></p>
+    <img src="assets/indice/indice-recomendacoes.png" alt="Tela de detalhes do documento Memorial de cálculo das cavernas 14 e 15 no Índice, com a seção Recomendados: abas das coleções Temas relacionados, Mesmo projeto, Mesma disciplina e Mesma área, e um carrossel de cards com código, título, tipo e disciplina, revisão, situação e os motivos de cada recomendação">
+  </div>
+
   <p align="justify">
     Outra frente foi o ciclo de vida do documento depois de publicado. Construí a tela de solicitação de nova revisão, o arquivamento lógico por área, que tira o documento das buscas sem apagá-lo e permite restaurá-lo, e o painel do gestor, que reúne as revisões técnicas pendentes e os pedidos de acesso, com o modal em que ele lê o arquivo submetido e registra o parecer de aprovação ou recusa.
   </p>
