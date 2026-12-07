@@ -1,0 +1,371 @@
+% Portfólio de Aprendizagem por Projetos Integrados (API) - modelo ADS-BD da Fatec São José dos Campos
+% Compilar com pdfLaTeX no Overleaf.
+
+\documentclass[12pt,a4paper,oneside]{article}
+
+% ---------- dados do trabalho ----------
+\newcommand{\autor}{LUIZ HENRIQUE RABELLO FERREIRA}
+\newcommand{\autorsobrenome}{FERREIRA}
+\newcommand{\projetodestaque}{ÍNDICE - PLATAFORMA DE ANÁLISE INTELIGENTE DE DOCUMENTOS TÉCNICOS}
+\newcommand{\curso}{Banco de Dados}
+\newcommand{\orientador}{Prof. Eduardo Sakaue}
+\newcommand{\ano}{2026}
+
+% ---------- pacotes ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{newtxtext,newtxmath}
+\usepackage[a4paper,top=3cm,left=3cm,bottom=2cm,right=2cm,headheight=14pt,headsep=0.8cm]{geometry}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{pdfpages}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- texto: Times 12, espaçamento 1,5, recuo de 1,25 cm, justificado ----------
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+
+% ---------- títulos: capítulo em 14 negrito, sem a palavra "capítulo"; subitem em 12 negrito ----------
+\titleformat{\section}{\fontsize{14}{21}\selectfont\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{0pt}{1.5\baselineskip}
+\titlespacing*{\subsection}{0pt}{1.5\baselineskip}{\baselineskip}
+
+\newcommand{\tituloprepos}[1]{\begin{center}\fontsize{14}{21}\selectfont\bfseries #1\end{center}\vspace{\baselineskip}}
+
+% ---------- sumário ----------
+\addto\captionsbrazil{\renewcommand{\contentsname}{SUMÁRIO}}
+\renewcommand{\cfttoctitlefont}{\hfill\fontsize{14}{21}\selectfont\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftsecaftersnum}{.}
+\renewcommand{\cftsecfont}{\bfseries}
+\renewcommand{\cftsecpagefont}{\bfseries}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{6pt}
+
+% ---------- numeração no canto superior direito, tamanho 10 ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\fontsize{10}{12}\selectfont\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\fontsize{10}{12}\selectfont\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- tabelas: título acima, fonte abaixo ----------
+\DeclareCaptionLabelSeparator{hifen}{ - }
+\captionsetup[table]{labelsep=hifen,position=above,skip=6pt}
+\newcommand{\fonte}[1]{\par\vspace{4pt}{\fontsize{10}{12}\selectfont Fonte: #1\par}}
+
+% ---------- referências: alinhadas à esquerda, espaço simples, separadas por uma linha ----------
+\newenvironment{referencias}{\par\begin{flushleft}\singlespacing\setlength{\parindent}{0pt}\setlength{\parskip}{\baselineskip}}{\end{flushleft}}
+
+\newcounter{paginafisica}
+
+\begin{document}
+
+\pagenumbering{roman}
+
+% ================= CAPA =================
+\begin{titlepage}
+\begin{center}
+\bfseries
+FACULDADE DE TECNOLOGIA DE SÃO JOSÉ DOS CAMPOS\\[0.3cm]
+FATEC PROFESSOR JESSEN VIDAL
+
+\vspace{3cm}
+\autor
+
+\vfill
+PORTFÓLIO DE APRENDIZAGEM POR\\
+PROJETOS INTEGRADOS (API) E\\
+\projetodestaque
+\vfill
+
+\mdseries
+São José dos Campos\\
+\ano
+\end{center}
+\end{titlepage}
+\setcounter{page}{2}
+
+% ================= FOLHA DE ROSTO =================
+\begin{center}
+\bfseries
+\autor
+
+\vspace{4cm}
+PORTFÓLIO DE APRENDIZAGEM POR\\
+PROJETOS INTEGRADOS (API) E\\
+\projetodestaque
+\end{center}
+
+\vspace{2cm}
+\noindent\hfill
+\begin{minipage}{0.5\textwidth}
+\singlespacing
+Trabalho de Graduação apresentado à Faculdade de Tecnologia de São José dos Campos, como parte dos requisitos necessários para a obtenção do título de Tecnólogo em \textbf{\curso}.
+
+\vspace{0.8cm}
+\noindent\textbf{Orientador: \orientador}
+\end{minipage}
+
+\vfill
+\begin{center}
+São José dos Campos\\
+\ano
+\end{center}
+\clearpage
+
+% ================= FOLHA DE APROVAÇÃO =================
+\begin{center}
+\bfseries
+\autor
+
+\vspace{2cm}
+PORTFÓLIO DE APRENDIZAGEM POR\\
+PROJETOS INTEGRADOS (API) E\\
+\projetodestaque
+\end{center}
+
+\vspace{1cm}
+\noindent\hfill
+\begin{minipage}{0.5\textwidth}
+\singlespacing
+Trabalho de Graduação apresentado à Faculdade de Tecnologia de São José dos Campos, como parte dos requisitos necessários para a obtenção do título de Tecnólogo em \textbf{\curso}.
+\end{minipage}
+
+\vspace{1.5cm}
+\begin{center}
+\singlespacing
+\bfseries
+\rule{10cm}{0.4pt}\\
+\orientador{} - FATEC
+
+\vspace{1.2cm}
+\rule{10cm}{0.4pt}\\
+Profa. Adriana da Silva Jacinto - FATEC
+
+\vspace{1.2cm}
+\rule{10cm}{0.4pt}\\
+Prof. Carlos Augusto Lombardi Garcia - FATEC
+
+\vspace{1.5cm}
+10/12/2026
+\end{center}
+\clearpage
+
+% ================= AGRADECIMENTOS =================
+\tituloprepos{AGRADECIMENTOS}
+
+Agradeço, primeiramente, a Deus, por me conceder força e perseverança ao longo destes três anos intensos.
+
+À minha família, em especial ao meu pai, que sempre esteve presente nos momentos mais importantes e me socorreu e apoiou com muito respeito e paciência.
+
+Ao meu orientador, Prof. Eduardo Sakaue, pelas críticas sempre sinceras e certeiras, que deram rumo a este trabalho.
+
+Aos professores Garcia, Bertoti e Mineda, pela amizade e pelos muitos ensinamentos ao longo do curso.
+
+Aos colegas das equipes Steam Ducks e, posteriormente, Pragma, com quem construí cada um dos projetos aqui apresentados, sempre com cuidado e dedicação.
+
+Aos funcionários da Fatec, que mantiveram o ambiente sempre acolhedor, em especial ao Marquinhos, que tantas vezes me recebeu com um sorriso e uma xícara de chá.
+
+Por fim, aos meus amigos Alex e Dante, pela companhia ao longo do curso, e, principalmente, à minha amiga Isabelly, que tornou estes anos divertidos, animados e interessantes, sempre me motivando a ser melhor.
+\clearpage
+
+% ================= RESUMO =================
+\tituloprepos{RESUMO}
+
+Este trabalho apresenta o portfólio dos projetos de Aprendizagem por Projetos Integrados (API) desenvolvidos pelo autor ao longo do curso superior de Tecnologia em Banco de Dados da Faculdade de Tecnologia de São José dos Campos, entre 2024 e 2026. O objetivo é reunir e analisar os seis projetos realizados em equipe, evidenciando, para cada um, o problema proposto pelo cliente, a solução construída, o papel assumido pelo autor e as competências técnicas e comportamentais consolidadas. Os projetos foram conduzidos com a metodologia Scrum, em sprints com backlog priorizado e entregas incrementais validadas por clientes reais, como o CADI - Centro de Aprendizagem em Desenvolvimento e Integração, a Altave, a Prefeitura de São José dos Campos, a SIATT e a Akaer. A trajetória evoluiu de uma aplicação de terminal voltada à lógica de programação para sistemas desktop e web full stack, uma solução analítica baseada em Data Warehouse e, por fim, o Índice, projeto de destaque deste trabalho: uma plataforma de gestão e análise de documentos técnicos para uma empresa do setor aeroespacial, com ingestão centralizada de arquivos, classificação e busca apoiadas por inteligência artificial, controle de acesso por perfil e trilha de auditoria. Ao longo do percurso, o autor atuou como desenvolvedor e Product Owner, empregando tecnologias como TypeScript, Java com Spring Boot, Python com Django, Vue.js, PostgreSQL, MongoDB, Docker, Git, GitHub e Jira. Os resultados evidenciam a apropriação prática de fundamentos de programação, engenharia de software, persistência de dados, integração entre camadas, segurança de aplicações, engenharia de requisitos e práticas de DevOps, além do desenvolvimento da comunicação com stakeholders, do trabalho em equipe e da autonomia técnica. Conclui-se que a aprendizagem por projetos integrados aproximou a formação acadêmica das demandas do mercado de trabalho ao submeter o estudante a problemas reais, prazos e critérios de aceitação definidos por clientes.
+
+\vspace{\baselineskip}
+\noindent\textbf{Palavras-Chave}: Aprendizagem por projetos integrados; Desenvolvimento de software; Metodologias ágeis; Banco de dados; Engenharia de requisitos; Inteligência artificial.
+\clearpage
+
+% ================= ABSTRACT =================
+\tituloprepos{ABSTRACT}
+
+This work presents the portfolio of the Integrated Project Learning (API) projects developed by the author during the Technology in Database program at Faculdade de Tecnologia de São José dos Campos, between 2024 and 2026. Its objective is to gather and analyze the six projects carried out in teams, highlighting, for each one, the problem proposed by the client, the solution built, the role assumed by the author and the technical and behavioral skills consolidated. The projects were conducted with the Scrum methodology, in sprints with a prioritized backlog and incremental deliveries validated by real clients, such as CADI - Center for Learning in Development and Integration, Altave, the São José dos Campos City Hall, SIATT and Akaer. The path evolved from a terminal application focused on programming logic to desktop and full stack web systems, an analytical solution based on a Data Warehouse and, finally, Índice, the featured project of this work: a technical document management and analysis platform for an aerospace company, with centralized file ingestion, classification and search supported by artificial intelligence, role-based access control and an audit trail. Throughout this path, the author worked as a developer and Product Owner, using technologies such as TypeScript, Java with Spring Boot, Python with Django, Vue.js, PostgreSQL, MongoDB, Docker, Git, GitHub and Jira. The results show the practical appropriation of the fundamentals of programming, software engineering, data persistence, integration between layers, application security, requirements engineering and DevOps practices, as well as the development of communication with stakeholders, teamwork and technical autonomy. It is concluded that integrated project learning brought academic training closer to the demands of the job market by exposing the student to real problems, deadlines and acceptance criteria defined by clients.
+
+\vspace{\baselineskip}
+\noindent\textbf{Keywords:} Integrated project learning; Software development; Agile methodologies; Database; Requirements engineering; Artificial intelligence.
+\clearpage
+
+% ================= SUMÁRIO =================
+\tableofcontents
+\clearpage
+
+% a partir da introdução: algarismos arábicos, continuando a contagem desde a capa
+\setcounter{paginafisica}{\value{page}}
+\pagenumbering{arabic}
+\setcounter{page}{\value{paginafisica}}
+
+% ================= 1. INTRODUÇÃO =================
+\section{INTRODUÇÃO}
+
+A Aprendizagem por Projetos Integrados (API) constitui o eixo prático do curso superior de Tecnologia em Banco de Dados da Faculdade de Tecnologia de São José dos Campos. A cada semestre, equipes de estudantes recebem um problema real proposto por uma empresa parceira ou pelo CADI - Centro de Aprendizagem em Desenvolvimento e Integração e conduzem, ao longo de sprints sucessivas, todo o ciclo de desenvolvimento de uma solução de software, do levantamento de requisitos à entrega validada pelo cliente. Este portfólio reúne os projetos desenvolvidos pelo autor ao longo dessa trajetória, descrevendo o contexto de cada demanda, as soluções construídas, os papéis assumidos e os aprendizados consolidados.
+
+O problema central que atravessa o conjunto dos projetos é a distância que costuma existir entre o conhecimento teórico apresentado nas disciplinas e a complexidade encontrada em contextos produtivos reais, nos quais requisitos são ambíguos, prazos são restritos, equipes precisam se coordenar e decisões técnicas produzem consequências diretas sobre o negócio do cliente. Os projetos API respondem a esse problema ao colocar o estudante diante de demandas concretas, com stakeholders reais, cujos critérios de aceitação não são definidos pelo próprio estudante.
+
+A relevância desse formato se manifesta na progressão observada entre os semestres. O primeiro projeto concentrou-se na consolidação da lógica de programação por meio de uma aplicação em terminal. O segundo introduziu a responsabilidade pela documentação e pela organização do produto em um sistema desktop de avaliação de equipes. O terceiro e o quarto exigiram a construção de aplicações web full stack, com integração entre interface, interface de programação de aplicações e banco de dados, autenticação, processamento contínuo de informações e apresentação de indicadores. O quinto envolveu o projeto de uma solução analítica baseada em um Data Warehouse organizado em camadas, para uma empresa do setor de defesa, com forte ênfase em engenharia de requisitos, rastreabilidade e controle de acesso. O sexto, escolhido como projeto de destaque deste trabalho, é o Índice, uma plataforma de gestão e análise de documentos técnicos apoiada por inteligência artificial, desenvolvida para uma empresa dos setores aeroespacial e de defesa.
+
+As tecnologias empregadas acompanharam essa evolução e abrangeram VisualG e TypeScript nas primeiras etapas, Java com o framework Spring Boot e Python com o framework Django no desenvolvimento de servidores, Vue.js na construção de interfaces, PostgreSQL, MongoDB e Supabase na persistência de dados, Docker na padronização dos ambientes, além de Git e GitHub no versionamento, GitHub Actions na integração contínua dos dois últimos projetos e Jira na gestão do trabalho. Segundo Pressman e Maxim (2021), a engenharia de software se caracteriza justamente pela aplicação sistemática de métodos e ferramentas à construção de sistemas que precisam operar com qualidade em contextos reais, o que descreve a natureza das atividades relatadas neste documento.
+
+Como resultado, o autor consolidou competências técnicas em programação, persistência de dados em bancos relacionais, integração entre camadas de software, segurança de aplicações e especificação de produtos analíticos, bem como competências comportamentais relacionadas ao trabalho em equipe, à comunicação com stakeholders, à negociação de escopo e à organização de entregas. Os capítulos seguintes apresentam cada projeto individualmente e, ao final, uma reflexão sobre a contribuição do conjunto para a formação profissional do autor.
+
+% ================= 2. PROJETOS =================
+\clearpage
+\section{PROJETOS}
+
+Os projetos API correspondem às atividades desenvolvidas ao longo da graduação, organizadas cronologicamente por ano e semestre. Cada projeto integrador foi elaborado a partir de demandas reais propostas por docentes e empresas parceiras, com o objetivo de aplicar, na prática, os conhecimentos adquiridos no curso. As descrições apresentam o contexto de desenvolvimento, os objetivos, as soluções implementadas e as tecnologias utilizadas; os projetos e seus repositórios estão relacionados na Tabela 1 e podem ser consultados integralmente no Apêndice A deste documento. Nas subseções a seguir, apresenta-se uma síntese de cada projeto.
+
+\begin{table}[H]
+\centering
+\caption{Lista de Projetos API}
+\singlespacing
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Título do Projeto} & \textbf{Link do GitHub} \\
+\hline
+Calculadora Científica & \url{https://github.com/LuizHRFerreira/scientific-calculator} \\
+\hline
+PACER Assessment System & \url{https://github.com/LuizHRFerreira/pacer-assessment-system} \\
+\hline
+Pontual - Sistema de Ponto & \url{https://github.com/LuizHRFerreira/point-system} \\
+\hline
+Tráfegou - Monitoramento de Tráfego Inteligente & \url{https://github.com/LuizHRFerreira/traffic-monitoring-system} \\
+\hline
+SCAR - Sistema de Controle e Autonomia de Recursos & \url{https://github.com/LuizHRFerreira/strategic-cost-analytics} \\
+\hline
+Índice & \url{https://github.com/LuizHRFerreira/indice} \\
+\hline
+\end{tabularx}
+\fonte{Elaborado por \autorsobrenome, (\ano).}
+\end{table}
+
+\subsection{ANO 1 - 1º semestre}
+
+No primeiro semestre de 2024, a equipe desenvolveu o projeto \textbf{Calculadora Científica}, uma aplicação executada em terminal destinada a realizar operações matemáticas, conversões entre bases numéricas e cálculos complementares. A demanda foi proposta pelo CADI - Centro de Aprendizagem em Desenvolvimento e Integração, departamento de extensão da Fatec São José dos Campos, que atuou como cliente interno. O problema a ser resolvido era de natureza formativa: consolidar, por meio de uma aplicação funcional e progressivamente ampliada, a lógica de programação e as práticas iniciais de organização de software. A contribuição pretendida consistia em oferecer uma ferramenta de cálculo acessível por linha de comando, ao mesmo tempo em que se introduzia a equipe a um ciclo real de desenvolvimento incremental.
+
+A equipe Steam Ducks, formada por nove integrantes (Alexander Silva, Carlos Daniel, Isabelly Sousa, Lucas Acosta, Matheus Barbosa, Rafaella Cruz, Samuel Prado, Theo da Rosa e o autor), organizou-se segundo a metodologia Scrum. O autor assumiu o papel de \textbf{desenvolvedor}. A solução foi construída como uma aplicação de terminal estruturada em torno de um menu principal, a partir do qual o usuário seleciona a operação desejada e informa os valores de entrada. Entre as funcionalidades implementadas estavam as operações aritméticas básicas, divisão com validação, fatorial, função de segundo grau, cálculo de juros, concatenação de cadeias de caracteres e conversões entre bases numéricas, estas últimas acessíveis por meio de um submenu específico. Desenvolveu-se, especificamente, a integração das operações ao menu principal, a validação das entradas e o tratamento de erros da operação de divisão, incluindo a prevenção de divisão por zero, e a implementação das conversões numéricas, como a transformação de valores binários em octais, com verificação prévia da validade da cadeia informada.
+
+O desenvolvimento foi dividido em sprints, com as primeiras entregas realizadas em VisualG e a evolução posterior para TypeScript. Essa transição foi determinante para aproximar a equipe de práticas de desenvolvimento profissional, como modularização do código, versionamento e integração entre funcionalidades produzidas por diferentes integrantes. Manzano e Oliveira (2019) destacam que o domínio de algoritmos e da lógica de programação constitui pré-requisito para qualquer linguagem, observação que se confirmou na migração entre as duas tecnologias empregadas no projeto. As ferramentas utilizadas foram VisualG, TypeScript, Git e GitHub, e o código-fonte encontra-se disponível no repositório da equipe (STEAM DUCKS, 2024b).
+
+\subsection{ANO 1 - 2º semestre}
+
+No segundo semestre de 2024, a equipe desenvolveu o \textbf{PACER Assessment System}, um sistema desktop criado para apoiar a avaliação de integrantes de equipes com base em critérios previamente definidos por um administrador. O projeto também teve como cliente o CADI - Centro de Aprendizagem em Desenvolvimento e Integração da Fatec São José dos Campos. O problema identificado era a informalidade e a baixa transparência dos processos de avaliação entre pares, frequentemente conduzidos sem critérios explícitos e sem registro histórico. A contribuição pretendida foi tornar esse processo mais estruturado, auditável e comparável entre sprints.
+
+A equipe Steam Ducks contou com nove integrantes (Alexander Silva, Carlos Daniel, Isabelly Sousa, Lucas Acosta, Matheus Barbosa, Rafaella Cruz, Samuel Prado, Theo da Rosa e o autor). O autor assumiu o papel de \textbf{Product Owner}. Nessa função, responsabilizou-se pela organização da visão do produto, pelo acompanhamento da coerência entre as funcionalidades desenvolvidas e os objetivos do sistema e pela manutenção contínua da documentação do projeto. A atuação incluiu a escrita das histórias de usuário do projeto e a organização dos artefatos de acompanhamento e planejamento, como os wireframes, elaborados por outros integrantes da equipe e que representavam visualmente a estrutura esperada das telas, e os gráficos de burndown, que evidenciavam o progresso das sprints. Também coube ao autor a atualização do arquivo de documentação do repositório, a organização dos arquivos do projeto e a publicação dos artefatos utilizados na apresentação acadêmica, o que contribuiu para registrar a evolução do produto e comunicar seus requisitos a quem consultasse o repositório.
+
+A solução implementada contemplou autenticação de usuários, gerenciamento de grupos, definição de critérios de avaliação, cadastro de sprints e geração de relatórios, além de uma etapa relevante de modelagem de dados que sustentou a estrutura da aplicação. O usuário interage com o sistema por meio de uma interface desktop, na qual seleciona o grupo, aplica os critérios cadastrados e obtém os relatórios consolidados. A organização do trabalho seguiu o Scrum, com backlog priorizado e entregas incrementais. Conforme Schwaber e Sutherland (2020), o Product Owner é o responsável por maximizar o valor do produto resultante do trabalho da equipe, atribuição que orientou diretamente a atuação do autor neste projeto. O repositório com o código-fonte e a documentação está disponível publicamente (STEAM DUCKS, 2024a).
+
+\subsection{ANO 2 - 1º semestre}
+
+No primeiro semestre de 2025, a equipe desenvolveu o \textbf{Pontual - Sistema de Ponto}, uma aplicação web destinada ao monitoramento das horas trabalhadas por funcionários de empresas terceirizadas. A empresa parceira foi a \textbf{Altave}, que atua com coleta de imagens e reconhecimento facial, aplicando essa tecnologia em contextos de segurança, como plataformas petrolíferas. O cenário apresentado envolvia um estaleiro no qual empresas terceiras realizam manutenção em navios: as câmeras da parceira identificam os colaboradores e enviam essas informações ao sistema, que registra os pontos, calcula as horas trabalhadas e apura o valor devido individualmente. O problema a ser resolvido era a ausência de um controle confiável e automatizado dessa jornada, e a contribuição pretendida foi oferecer uma plataforma capaz de consolidar as marcações, corrigi-las quando necessário e disponibilizar relatórios e indicadores gerenciais.
+
+A equipe Steam Ducks teve oito integrantes neste semestre (Alexander Silva, Carlos Daniel, Felipe Reis, Isabelly Sousa, Lucas Acosta, Rafaella Cruz, Samuel Prado e o autor). O autor assumiu o papel de \textbf{desenvolvedor full stack}. Na camada de interface, estruturou o projeto em Vue.js (VUE.JS, 2026), organizando a arquitetura de pastas, definindo as rotas da aplicação, estabelecendo padrões de código e desenvolvendo os layouts principais e os componentes reutilizáveis, o que reduziu o tempo de implementação das funcionalidades nas sprints seguintes. Implementou também a comunicação entre a interface e a interface de programação de aplicações, padronizando as chamadas, centralizando a lógica de acesso aos serviços, tratando formatos de data e configurando interceptadores de requisição e resposta para gerenciar tokens de autenticação e erros de forma centralizada. Na camada de servidor, desenvolveu classes e serviços responsáveis pela lógica de negócio e integrou a aplicação ao Supabase, configurando a conexão com o banco de dados PostgreSQL e o armazenamento das fotografias dos funcionários.
+
+A entrega mais desafiadora foi a construção da folha de ponto, que exigiu processar os dados de entrada, calcular as horas trabalhadas e renderizar os registros com atualização automática. A complexidade concentrou-se no tratamento de escalas noturnas, cujas marcações atravessam a meia-noite, e na permissão de edição de registros já existentes. O usuário interage com o sistema por meio de telas de cadastro de empresas e profissionais, filtros de consulta, extração de relatórios e painéis interativos. As tecnologias utilizadas foram Vue.js, JavaScript, Java com Spring Boot, PostgreSQL, Supabase, Git e GitHub. A necessidade de gerar relatórios com filtros de data e agregações exigiu aprofundamento em consultas relacionais, área na qual Elmasri e Navathe (2018) sistematizam os fundamentos que sustentam a formulação eficiente de consultas. O código-fonte encontra-se disponível no repositório da equipe (STEAM DUCKS, 2025a).
+
+\subsection{ANO 2 - 2º semestre}
+
+No segundo semestre de 2025, a equipe desenvolveu o \textbf{Tráfegou - Monitoramento de Tráfego Inteligente}, uma aplicação web voltada ao acompanhamento contínuo de indicadores de mobilidade urbana. O sistema foi concebido para consolidar dados de tráfego por região, atribuir níveis de monitoramento, gerar alertas automáticos e registrar protocolos de ação, apoiando a tomada de decisão dos gestores da malha viária. O problema tratado era a dificuldade de interpretar, de forma consolidada e tempestiva, o grande volume de dados produzido por sensores e câmeras distribuídos pela cidade. A contribuição pretendida foi transformar esses dados brutos em indicadores regionais compreensíveis, acompanhados de alertas e de protocolos que orientassem a resposta operacional.
+
+A demanda partiu de uma necessidade da Prefeitura de São José dos Campos. A equipe Steam Ducks manteve os mesmos oito integrantes do semestre anterior. O autor assumiu novamente o papel de \textbf{desenvolvedor full stack}, atuando de forma equilibrada entre as duas camadas da aplicação. Implementou a autenticação e o fluxo de acesso ao sistema, criando a página de login, a lógica de autenticação e o fluxo de encerramento de sessão na interface, e configurando, na camada de servidor, a proteção dos pontos de acesso por meio de filtro de JSON Web Token (JWT), política de sessão sem estado, restrição de rotas administrativas por papel de usuário e hash de senhas com o algoritmo BCrypt. Desenvolveu ainda a área administrativa do sistema, incluindo a configuração da grade do painel e os componentes de gestão de usuários, cargos e mensagens, complementados por recursos de listagem, edição, validação de dados e tratamento de conflitos de cadastro.
+
+Outra frente relevante foi a integração entre as camadas para o consumo e a apresentação dos indicadores de tráfego, com os serviços responsáveis por obter os níveis das zonas monitoradas e a lógica de cálculo e persistência dos indicadores regionais, que cruzava dados de câmeras, regiões e condições climáticas. O autor contribuiu também com a persistência e o tratamento dos dados recebidos, incluindo o salvamento dos registros, a organização das tabelas e uma rotina agendada de importação que, a cada intervalo definido, processava os registros de velocidade, recalculava os indicadores regionais e persistia os níveis de cada região, garantindo que os painéis apresentassem informações atualizadas. O usuário interage com o sistema por meio de mapas interativos, painéis de indicadores e telas administrativas. As tecnologias utilizadas foram Vue.js 3 com TypeScript, Java 17 com Spring Boot, banco de dados relacional, Git e GitHub. As decisões de proteção da aplicação apoiaram-se em princípios consolidados de segurança de aplicações web, sistematizados pela OWASP Foundation (2021), e o código-fonte está disponível no repositório da equipe (STEAM DUCKS, 2025b).
+
+\subsection{ANO 3 - 1º semestre}
+
+No primeiro semestre de 2026, a equipe desenvolveu o \textbf{SCAR - Sistema de Controle e Autonomia de Recursos}, uma solução analítica construída para a \textbf{SIATT}, empresa brasileira do setor de defesa que desenvolve sistemas de mísseis inteligentes e sistemas embarcados para aplicações militares. O problema apresentado pelo cliente era a fragmentação dos dados de compras, consumo de materiais, estoque, tarefas e horas trabalhadas entre o sistema de gestão empresarial e o sistema de gestão do ciclo de vida do produto, o que impedia a organização de conhecer o custo real de cada projeto e programa. A contribuição pretendida foi consolidar essas informações em uma base histórica única, viabilizando análises multidimensionais, indicadores de saúde financeira e comparação entre custo real e orçamento previsto. Por se tratar de um ambiente de alta segurança, o projeto exigiu atenção especial a controle de acesso, rastreabilidade e documentação formal das decisões técnicas.
+
+A equipe Steam Ducks teve oito integrantes (Alexander Silva, Carlos Daniel, Felipe Reis, Isabelly Sousa, Mariana Oliveira, Rafaella Cruz, Samuel Prado e o autor), organizados segundo o Scrum. O autor assumiu o papel de \textbf{Product Owner}, atuando como interlocutor entre o cliente e a equipe de desenvolvimento. Conduziu o levantamento de requisitos junto ao parceiro, documentando o contexto do negócio e as perguntas que a solução precisava responder, e manteve um canal contínuo de esclarecimentos para eliminar ambiguidades antes do desenvolvimento, definindo pontos críticos como a fórmula oficial de custo real, o menor nível de detalhe necessário nas análises, o tratamento das hierarquias entre programa e projeto e a política de moeda. Um episódio representativo dessa atuação foi a negociação com o stakeholder para incluir o tema de orçamento e saúde financeira apenas na segunda sprint, preservando o ciclo de desenvolvimento em andamento sem descartar uma necessidade relevante do negócio.
+
+As definições validadas com o cliente foram registradas como regras de negócio de cada indicador, explicitando o que compõe o custo consolidado, como se calcula o desvio em relação ao orçamento e como se classifica a saúde financeira de um projeto, de modo que a equipe dispusesse de uma referência única sobre o significado de cada número. O autor especificou também as telas da aplicação, documentando para cada uma o objetivo, os elementos esperados, os filtros disponíveis e, nos painéis, o detalhamento de cada gráfico com a métrica exibida e a pergunta de negócio que ele responde, e definiu a matriz de perfis de acesso, mapeando, tela a tela, o que cada perfil poderia visualizar, recorte especialmente sensível no contexto do setor de defesa. Escreveu ainda o backlog completo do produto, organizado em dez épicos, com critérios de aceitação, Definition of Ready, Definition of Done e casos de teste para cada história de usuário, além da quebra das entregas em tarefas por sprint e de sua distribuição entre os integrantes.
+
+Do ponto de vista técnico, o Data Warehouse foi organizado em três camadas no PostgreSQL. A camada bronze recebe os dados brutos de origem, obtidos por interface de programação de aplicações e por importação de arquivos CSV; a camada prata armazena esses dados tratados e padronizados, em tabelas de programas, projetos, materiais, fornecedores, tarefas, horas apontadas, compras e estoque; e a camada ouro reúne as tabelas analíticas consumidas pelos painéis, como os custos consolidados por programa e projeto, os indicadores de materiais e um retrato orçamentário de cada projeto, com orçamento, custo de materiais, custo de horas, custo real, desvio percentual, saúde financeira e projeção de estouro. As regras de negócio validadas com o cliente correspondem diretamente às colunas dessa última camada, e cada execução das cargas é registrada em uma tabela de auditoria, o que permite verificar quando e com que resultado os dados foram atualizados.
+
+Neste semestre, a equipe foi orientada a incorporar práticas de \textbf{DevOps} ao projeto, distribuindo entre os integrantes as diferentes frentes dessa cultura. O autor responsabilizou-se pela frente de \textbf{rastreabilidade de requisitos}, necessária porque, em um projeto com requisitos numerosos, levantados junto ao cliente e distribuídos entre documentos, backlog e repositório, era preciso garantir que nenhuma necessidade se perdesse ao longo do desenvolvimento. Toda a estrutura foi construída na ferramenta \textbf{Jira} (ATLASSIAN, 2026). Todos os requisitos do sistema foram escritos e receberam uma etiqueta identificadora; essas etiquetas eram referenciadas pelos épicos, que se conectavam às histórias de usuário, as quais, por sua vez, se desdobravam nas tarefas executadas durante as sprints. O Jira foi integrado ao repositório do projeto, de modo que ramificações e commits ficassem vinculados às tarefas correspondentes. Com isso, tornou-se possível percorrer a cadeia em ambas as direções, do requisito até o código que o implementou e do código de volta à necessidade original do cliente. Kim et al. (2018) argumentam que a criação de fluxos de trabalho visíveis e rastreáveis do negócio até a entrega é um dos princípios centrais do DevOps, fundamento que sustentou o desenho dessa cadeia. As tecnologias utilizadas foram Python com Django, Vue.js com TypeScript, PostgreSQL, Git, GitHub e Jira, e o código-fonte encontra-se disponível no repositório da equipe (STEAM DUCKS, 2026).
+
+\subsection{ANO 3 - 2º semestre}
+
+No segundo semestre de 2026, a equipe desenvolveu o \textbf{Índice}, uma plataforma de orquestração e análise inteligente de documentos técnicos construída para a \textbf{Akaer}, empresa de engenharia e tecnologia que atua nos setores aeroespacial, de defesa e industrial. O problema apresentado pelo cliente era a gestão manual da documentação técnica: os profissionais precisavam ler cada documento, associá-lo a normas técnicas e a arquivos semelhantes existentes nas bases da empresa e atribuir etiquetas para facilitar a recuperação, processo demorado e sujeito a erros. A contribuição pretendida foi reduzir o tempo de análise e apoiar a tomada de decisão por meio da ingestão centralizada dos arquivos, da classificação e da busca assistidas por inteligência artificial e de mecanismos de governança, como controle de acesso por perfil e trilha de auditoria. O projeto foi organizado em três sprints entre setembro e novembro de 2026 (PRAGMA, 2026).
+
+A equipe Pragma foi formada por sete integrantes (Alexander Lima, Augusto Piatto, Davi Soares, Isabelly Rodrigues, João Bispo, Tiago Reis e o autor), organizados segundo o Scrum. O autor assumiu o papel de \textbf{desenvolvedor}, atuando nas duas camadas da aplicação. Estruturou a base dos repositórios, com o servidor em contêineres e a estrutura inicial da interface, e desenvolveu o fluxo de cadastro de documentos, composto pelo formulário de metadados, pela etapa de confirmação e pelo serviço que valida os dados, armazena os arquivos e gera o código identificador padronizado. Implementou ainda a listagem de documentos com busca, filtros combinados e paginação no servidor e as recomendações de documentos relacionados, calculadas a partir da afinidade entre o documento aberto e os demais, considerando projeto, disciplina, tipo, etiquetas, áreas e temas em comum.
+
+A inteligência artificial da plataforma foi definida em conjunto pela equipe e combina três recursos, todos executados localmente, sem enviar o conteúdo dos documentos a serviços externos. No cadastro, um classificador próprio, composto por uma rede neural treinada sobre a representação TF-IDF do texto extraído dos arquivos, sugere os metadados do documento, que o usuário confirma ou corrige antes da publicação; os vetores gerados nesse processo são armazenados no MongoDB. Na busca, a pesquisa textual do PostgreSQL pondera título, código, etiquetas e descrição, e um modelo de linguagem executado por meio do Ollama gera um resumo do tema pesquisado a partir dos documentos recuperados. Por fim, etiquetas temáticas extraídas do conteúdo indexado alimentam as recomendações de documentos relacionados.
+
+Na governança, o autor desenvolveu o ciclo de vida do documento após sua publicação, com a solicitação de nova revisão, o arquivamento lógico por área, que retira o documento das buscas sem excluí-lo, e o painel em que o gestor avalia as revisões pendentes e os pedidos de acesso a documentos restritos. Implementou também o registro de auditoria de cada documento criado e a regra de acesso aos arquivos, aplicada no servidor e refletida na interface, e a estendeu com níveis de sigilo e grupos de acesso por área, que determinam quem pode visualizar cada documento nas buscas, nas listagens e nas recomendações. Por fim, desenvolveu a resposta a incidentes com dados pessoais prevista na Lei Geral de Proteção de Dados Pessoais (BRASIL, 2018): o registro dos incidentes, com histórico de tratamento que não pode ser alterado e prazo de comunicação à autoridade, o aviso por e-mail aos titulares afetados e uma rotina de cópias de segurança cifradas do PostgreSQL e do MongoDB, cuja restauração reaplica as exclusões de dados solicitadas pelos usuários.
+
+O usuário interage com o sistema por meio de uma aplicação web, na qual envia arquivos, confirma os metadados sugeridos, pesquisa e filtra o acervo e consulta os detalhes e as recomendações de cada documento. A solução utiliza Python com Django no servidor, PostgreSQL e MongoDB na persistência, Vue.js com TypeScript na interface e Docker na padronização do ambiente. As entregas seguiram um fluxo de integração contínua, com verificações automáticas de estilo, de construção e de mensagens de commit a cada solicitação de integração, prática alinhada aos princípios de entrega contínua descritos na literatura de DevOps (KIM et al., 2018).
+
+% ================= 3. CONSIDERAÇÕES FINAIS =================
+\clearpage
+\section{CONSIDERAÇÕES FINAIS}
+
+Este trabalho reuniu os seis projetos de Aprendizagem por Projetos Integrados desenvolvidos ao longo do curso de Tecnologia em Banco de Dados, com o objetivo de registrar e analisar a trajetória de aprendizagem construída a partir de demandas reais. Vista em conjunto, essa trajetória revela uma progressão consistente: do domínio da lógica de programação em uma aplicação de terminal à construção de sistemas web completos, à especificação de uma solução analítica para o setor de defesa e, no último semestre, ao desenvolvimento do Índice, plataforma de análise de documentos técnicos apoiada por inteligência artificial. A complexidade técnica dos projetos cresceu junto com o escopo de responsabilidade assumido pelo autor.
+
+Entre as principais contribuições dos projetos, destaca-se a alternância entre os papéis de desenvolvedor e de Product Owner, que permitiu compreender a construção de software por perspectivas complementares: como desenvolvedor, a integração entre interface, serviços e banco de dados; como Product Owner, o levantamento de requisitos, a escrita de histórias de usuário e a negociação de escopo com o cliente. O trabalho em equipe sob a metodologia Scrum, com planejamento de sprints e entregas validadas por clientes reais, consolidou hábitos de organização, de comunicação e de responsabilidade compartilhada pelo resultado.
+
+Os desafios enfrentados também contribuíram para essa formação. No sistema de ponto, o tratamento de marcações que atravessam a meia-noite exigiu a revisão da lógica de cálculo das jornadas; na aplicação de monitoramento de tráfego, a proteção dos pontos de acesso foi assegurada com autenticação baseada em token e restrição de rotas por papel; no projeto para o setor de defesa, a necessidade de regras de negócio inequívocas para os indicadores de custo foi atendida pela documentação das definições validadas com o cliente antes do desenvolvimento; e, no Índice, a restrição de acesso a documentos sigilosos foi aplicada no servidor, para que não dependesse apenas da interface.
+
+Quanto à formação profissional, a convivência com prazos, mudanças de escopo, requisitos ambíguos e a necessidade de justificar decisões técnicas perante clientes aproximou o percurso acadêmico das exigências do mercado de trabalho. Conclui-se que as práticas integradoras cumprem papel decisivo nessa preparação, por exigirem do estudante não apenas código funcional, mas soluções compreensíveis, sustentáveis e alinhadas a necessidades reais. As competências desenvolvidas, em especial a capacidade de transitar entre o problema de negócio e a solução técnica e o contato com aplicações de inteligência artificial, constituem a base para a continuidade do aprendizado e para a atuação profissional após a conclusão do curso.
+
+% ================= REFERÊNCIAS =================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{REFERÊNCIAS BIBLIOGRÁFICAS}
+\section*{REFERÊNCIAS BIBLIOGRÁFICAS}
+
+\begin{referencias}
+ATLASSIAN. \textbf{Jira Software}. 2026. Disponível em: \url{https://www.atlassian.com/software/jira}. Acesso em: 11 ago. 2026.
+
+BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD). \textbf{Diário Oficial da União}: seção 1, Brasília, DF, 15 ago. 2018. Disponível em: \url{https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm}. Acesso em: 7 dez. 2026.
+
+ELMASRI, Ramez; NAVATHE, Shamkant B. \textbf{Sistemas de banco de dados}. 7. ed. São Paulo: Pearson, 2018.
+
+KIM, Gene; HUMBLE, Jez; DEBOIS, Patrick; WILLIS, John. \textbf{Manual de DevOps}: como obter agilidade, confiabilidade e segurança em organizações tecnológicas. Rio de Janeiro: Alta Books, 2018.
+
+MANZANO, José Augusto N. G.; OLIVEIRA, Jayr Figueiredo de. \textbf{Algoritmos}: lógica para desenvolvimento de programação de computadores. 29. ed. São Paulo: Érica, 2019.
+
+OWASP FOUNDATION. \textbf{OWASP Top 10}: 2021. [S. l.], 2021. Disponível em: \url{https://owasp.org/Top10/}. Acesso em: 11 ago. 2026.
+
+PRAGMA. \textbf{Índice}. GitHub, 2026. Disponível em: \url{https://github.com/LuizHRFerreira/indice}. Acesso em: 7 dez. 2026.
+
+PRESSMAN, Roger S.; MAXIM, Bruce R. \textbf{Engenharia de software}: uma abordagem profissional. 9. ed. Porto Alegre: AMGH, 2021.
+
+SCHWABER, Ken; SUTHERLAND, Jeff. \textbf{Guia do Scrum}: o guia definitivo para o Scrum - as regras do jogo. 2020. Disponível em: \url{https://scrumguides.org/}. Acesso em: 11 ago. 2026.
+
+STEAM DUCKS. \textbf{PACER Assessment System}. GitHub, 2024a. Disponível em: \url{https://github.com/LuizHRFerreira/pacer-assessment-system}. Acesso em: 11 ago. 2026.
+
+STEAM DUCKS. \textbf{Scientific Calculator}. GitHub, 2024b. Disponível em: \url{https://github.com/LuizHRFerreira/scientific-calculator}. Acesso em: 11 ago. 2026.
+
+STEAM DUCKS. \textbf{Point System}. GitHub, 2025a. Disponível em: \url{https://github.com/LuizHRFerreira/point-system}. Acesso em: 11 ago. 2026.
+
+STEAM DUCKS. \textbf{Traffic Monitoring System}. GitHub, 2025b. Disponível em: \url{https://github.com/LuizHRFerreira/traffic-monitoring-system}. Acesso em: 11 ago. 2026.
+
+STEAM DUCKS. \textbf{Strategic Cost Analytics}. GitHub, 2026. Disponível em: \url{https://github.com/LuizHRFerreira/strategic-cost-analytics}. Acesso em: 11 ago. 2026.
+
+VUE.JS. \textbf{Vue.js}: the progressive JavaScript framework. 2026. Disponível em: \url{https://vuejs.org/}. Acesso em: 11 ago. 2026.
+\end{referencias}
+
+% ================= APÊNDICE A =================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{APÊNDICE A - PORTFÓLIO}
+\section*{APÊNDICE A - PORTFÓLIO}
+
+O portfólio completo do autor, com a descrição detalhada de cada projeto, as contribuições individuais acompanhadas de evidências visuais e os aprendizados técnicos e comportamentais de cada semestre, encontra-se publicado em \url{https://luizhrferreira.github.io/portifolio/} e no repositório \url{https://github.com/LuizHRFerreira/portifolio}. A versão em PDF do portfólio é apresentada a seguir.
+
+% envie o PDF do portfólio ao projeto do Overleaf com o nome portfolio.pdf
+\IfFileExists{portfolio.pdf}{\includepdf[pages=-,pagecommand={\thispagestyle{plain}}]{portfolio.pdf}}{}
+
+\end{document}
