@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://luizhrferreira.github.io/portifolio/sitemap.xml
+Sitemap: https://luizhrferreira.github.io/portfolio/sitemap.xml
