@@ -1284,13 +1284,13 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
 </div>
 
 <div align="center">
-  <h3><a href="https://github.com/Pragma-Co/indice" target="_blank">Índice</a></h3>
+  <h3><a href="https://github.com/LuizHRFerreira/indice" target="_blank">Índice</a></h3>
   <p><i>Plataforma de orquestração e análise inteligente de documentos técnicos desenvolvida para a Akaer, com ingestão centralizada, classificação e busca assistidas por IA e controle de acesso aos arquivos.</i></p>
   <br>
   <img src="assets/indice/capa.png" alt="Tela de resultados do Índice, com a busca por um termo, os filtros avançados e os documentos encontrados" style="width:80%; max-width:700px; border-radius: 8px; border: 1px solid #555;">
   <br>
   <p>
-    <a href="https://github.com/Pragma-Co/indice" target="_blank">
+    <a href="https://github.com/LuizHRFerreira/indice" target="_blank">
       <img src="https://img.shields.io/badge/Repositório%20no%20GitHub-100000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repo">
     </a>
   </p>
@@ -1304,7 +1304,7 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
   </div>
 
   <p align="justify">
-    No segundo semestre de 2026, estamos desenvolvendo o <b>Índice</b>, uma plataforma de orquestração e análise inteligente de documentos técnicos criada para a <b>Akaer</b>, empresa de engenharia e tecnologia que atua nos setores aeroespacial, de defesa e industrial. O projeto está em andamento, organizado em três sprints entre setembro e novembro.
+    No segundo semestre de 2026, desenvolvemos o <b>Índice</b>, uma plataforma de orquestração e análise inteligente de documentos técnicos criada para a <b>Akaer</b>, empresa de engenharia e tecnologia que atua nos setores aeroespacial, de defesa e industrial. O projeto foi organizado em três sprints entre setembro e novembro.
   </p>
 
   <p align="justify">
@@ -1312,7 +1312,7 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
   </p>
 
   <p align="justify">
-    O projeto é desenvolvido pela equipe <a href="https://github.com/Pragma-Co" target="_blank" rel="noopener"><b>Pragma</b></a>, formada por sete integrantes (Alexander Lima, Augusto Piatto, Davi Soares, Isabelly Rodrigues, João Bispo, Tiago Reis e eu) e organizada segundo o Scrum. Meu papel na equipe é o de <b>desenvolvedor</b>.
+    O projeto foi desenvolvido pela equipe <a href="https://github.com/Pragma-Co" target="_blank" rel="noopener"><b>Pragma</b></a>, formada por sete integrantes (Alexander Lima, Augusto Piatto, Davi Soares, Isabelly Rodrigues, João Bispo, Tiago Reis e eu) e organizada segundo o Scrum. Meu papel na equipe foi o de <b>desenvolvedor</b>.
   </p>
 
   <div align="center">
@@ -1326,60 +1326,47 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
   <br>
 
   <p align="justify">
-    Como desenvolvedor, atuei nas duas camadas da aplicação, o backend em Django e o frontend em Vue.js, concentrando minha participação em quatro frentes da primeira sprint: o fluxo de cadastro de documentos, a listagem com busca e filtros, o registro de auditoria e a regra de acesso aos arquivos. Antes delas, montei a base dos dois repositórios: o backend em contêineres Docker com Django, PostgreSQL e MongoDB e a estrutura inicial do frontend em Vue 3 com Vite.
+    Como desenvolvedor, atuei nas duas camadas da aplicação, o backend em Django e o frontend em Vue.js. Minha participação se concentrou em quatro frentes: o cadastro, a busca e a recomendação de documentos; o ciclo de revisão e o painel do gestor; o controle de acesso e a auditoria; e a resposta a incidentes com dados pessoais exigida pela LGPD. Antes delas, montei a base dos dois repositórios: o backend em contêineres Docker com Django, PostgreSQL e MongoDB e a estrutura inicial do frontend em Vue 3 com Vite.
   </p>
 
   <p align="justify">
-    A primeira frente foi o cadastro de documentos, que acontece em etapas: envio dos arquivos, preenchimento dos metadados e confirmação. No frontend, construí o formulário de metadados e a etapa de confirmação, com o resumo do documento, a prévia do código identificador e a validação dos campos na própria tela. No backend, criei os endpoints de catálogo que alimentam o formulário (projetos e disciplinas) e o endpoint de criação do documento, com o serviço que valida os metadados, armazena os arquivos e gera o código identificador padronizado. Como o formulário precisava mostrar ao usuário exatamente o que estava errado, defini códigos de erro estáveis no backend e fiz o frontend traduzi-los campo a campo, o que exigiu manter o contrato da API documentado e alinhado entre os dois lados.
+    Minha primeira contribuição foi o cadastro de documentos, que acontece em etapas: envio dos arquivos, preenchimento dos metadados e confirmação. No frontend, construí o formulário de metadados e a etapa de confirmação; no backend, criei os endpoints de catálogo e o de criação do documento, que valida os metadados, armazena os arquivos e gera o código identificador padronizado. Para que o formulário mostrasse ao usuário exatamente o que estava errado, defini códigos de erro estáveis no backend e fiz o frontend traduzi-los campo a campo.
   </p>
 
   <div align="center">
-    <p><b>Etapa de confirmação do cadastro, com o resumo do documento e a prévia do código identificador</b></p>
+    <p><b>Exemplo visual</b></p>
     <img src="assets/indice/indice-cadastro.png" alt="Etapa de confirmação do cadastro no Índice: resumo do documento com código, tipo, disciplina, confidencialidade, tags e o arquivo enviado">
   </div>
 
   <p align="justify">
-    Em seguida, trabalhei na listagem e na busca de documentos. No backend, paginei o endpoint de listagem, combinei os filtros na consulta e acrescentei os filtros avançados por múltiplos valores, como status, disciplina, etiquetas e responsável, além de índices nas colunas usadas para buscar, filtrar e ordenar. No frontend, construí a tela de resultados com a barra de busca, o painel lateral de filtros e a paginação feita no servidor, mantendo os filtros na URL para que uma busca pudesse ser retomada ou compartilhada.
+    Em seguida, trabalhei em como esses documentos são encontrados. Na listagem, combinei a busca, os filtros avançados por múltiplos valores e a paginação no servidor, com índices nas colunas usadas para buscar, filtrar e ordenar, e no frontend construí a tela de resultados com o painel de filtros, mantendo os filtros na URL para que uma busca pudesse ser retomada ou compartilhada. Completei essa frente com as recomendações de documentos relacionados: um serviço que calcula a afinidade entre o documento aberto e os demais por projeto, disciplina, tipo, etiquetas, áreas e temas em comum, exibido como um carrossel na tela de detalhes.
   </p>
 
   <div align="center">
-    <p><b>Tela de resultados, com a busca, os filtros avançados e a paginação</b></p>
+    <p><b>Exemplo visual</b></p>
     <img src="assets/indice/indice-resultados.png" alt="Tela de resultados do Índice: barra de busca, painel lateral de filtros por tipo de documento e área, e a tabela com o documento encontrado">
   </div>
 
   <p align="justify">
-    As duas últimas frentes da sprint tratam de governança. Implementei o registro de um evento de auditoria a cada documento criado, para que o gestor técnico consiga acompanhar o que entra no repositório. Também apliquei a regra de acesso aos documentos no servidor, de modo que a restrição não dependesse apenas da interface, e, no frontend, criei a camada que oculta o conteúdo restrito no visualizador e oferece ao usuário o botão para solicitar acesso. Além disso, desenvolvi a barra de navegação global da aplicação e ajustei o formulário para sinalizar apenas os campos que a IA realmente preencheu, descartando sugestões que não correspondiam aos catálogos.
+    Outra frente foi o ciclo de vida do documento depois de publicado. Construí a tela de solicitação de nova revisão, o arquivamento lógico por área, que tira o documento das buscas sem apagá-lo e permite restaurá-lo, e o painel do gestor, que reúne as revisões técnicas pendentes e os pedidos de acesso, com o modal em que ele lê o arquivo submetido e registra o parecer de aprovação ou recusa.
   </p>
 
   <div align="center">
-    <p><b>Conteúdo restrito no visualizador, com o botão de solicitar acesso</b></p>
+    <p><b>Exemplo visual</b></p>
+    <img src="assets/indice/indice-painel-revisoes.png" alt="Painel de revisões do Índice: abas de revisões técnicas pendentes, pedidos de acesso a documentos restritos e histórico, e a tabela com código, título, disciplina, transição de revisão, autor, status e o botão Avaliar Revisão">
+  </div>
+
+  <p align="justify">
+    Na governança, comecei registrando um evento de auditoria a cada documento criado e aplicando a regra de acesso no servidor, com a camada que oculta o conteúdo restrito no visualizador e oferece ao usuário o botão para solicitar acesso, e depois acrescentei o encerramento de sessão, a revogação do aceite dos termos e o feed cronológico de eventos do gestor. Também modelei os níveis de sigilo e os grupos de acesso de cada área e escrevi a regra que decide quem pode ver cada documento, aplicada às buscas, às listagens e às recomendações e registrada já no cadastro.
+  </p>
+
+  <div align="center">
+    <p><b>Exemplo visual</b></p>
     <img src="assets/indice/indice-acesso-restrito.png" alt="Detalhes de um documento sigiloso no Índice: o conteúdo aparece oculto, com o aviso Conteúdo restrito e o botão Solicitar Acesso">
   </div>
 
   <p align="justify">
-    Em todas as frentes, as entregas foram acompanhadas de testes automatizados nas duas camadas e da documentação dos contratos da API, seguindo as convenções adotadas pela equipe: Gitflow para as branches, Conventional Commits para as mensagens e verificações automáticas de lint e build a cada pull request.
-  </p>
-
-  <p align="justify">
-    Na segunda sprint, cuidei do ciclo de vida do documento depois de publicado: a tela de solicitação de nova revisão, com a descrição da mudança validada e armazenada no backend; o arquivamento lógico por área, que tira o documento das buscas sem apagá-lo e permite listá-lo e restaurá-lo; e a barra de navegação por perfil, com um login provisório para desenvolvimento.
-  </p>
-
-  <p align="justify">
-    Em seguida, construí o painel do gestor, que reúne as revisões técnicas pendentes e os pedidos de acesso a documentos restritos, e o modal em que ele lê o arquivo submetido e registra o parecer de aprovação ou recusa, ajustando no backend a regra de leitura para que o revisor abra o arquivo enquanto a revisão estiver pendente.
-  </p>
-
-  <div align="center">
-    <p><b>Painel do gestor, com as revisões técnicas pendentes e os pedidos de acesso</b></p>
-    <img src="assets/indice/indice-painel-revisoes.png" alt="Painel de revisões do Índice: abas de revisões técnicas pendentes, pedidos de acesso a documentos restritos e histórico, e a tabela com código, título, disciplina, transição de revisão, autor, status e o botão Avaliar Revisão">
-  </div>
-
-  <div align="center">
-    <p><b>Modal de avaliação, com o arquivo submetido, os metadados, a justificativa do autor e o parecer do gestor</b></p>
-    <img src="assets/indice/indice-avaliacao-revisao.png" alt="Modal Avaliar Solicitação de Revisão do Índice: o PDF submetido à esquerda, os metadados da revisão, a justificativa do autor, o campo de parecer técnico e os botões Recusar Revisão e Aprovar Revisão">
-  </div>
-
-  <p align="justify">
-    Fechei a sprint com a frente de governança: encerramento de sessão, revogação do aceite dos termos e histórico de versões na tela de perfil, e o endpoint de rastreamento de ingestão e eventos, que entrega ao gestor um feed cronológico do que acontece na sua área, do envio do arquivo à decisão de revisão. Além do código, revisei pull requests de colegas e documentei a arquitetura do sistema em diagramas como código.
+    Por fim, desenvolvi a resposta a incidentes com dados pessoais. Construí o registro de incidentes, com um histórico de tratamento que não pode ser alterado e regras de encerramento que exigem a comunicação à autoridade a partir da gravidade média e o aviso aos titulares, enviado por e-mail aos usuários afetados, com reenvio das falhas. Completei a frente com a rotina de backup cifrado do PostgreSQL e do MongoDB, cuja restauração reaplica as exclusões de dados pedidas pelos usuários, e com o plano de resposta a incidentes e o manual de operação. Em todas as frentes, as entregas vieram acompanhadas de testes automatizados nas duas camadas e da documentação dos contratos da API, e, na reta final, participei da rodada de ajustes antes da entrega e da revisão dos pull requests dos colegas.
   </p>
 
   <div align="center">
@@ -1392,15 +1379,15 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
     <summary>🛠️ Django e desenho de APIs REST</summary>
     <hr>
   <p align="justify">
-    O Índice foi o projeto em que mais trabalhei com <strong>Python e Django</strong> no backend. Ao criar os endpoints de catálogo, de cadastro e de listagem de documentos, precisei pensar na API como um contrato: quais campos entram, o que volta e, principalmente, como o erro é comunicado a quem consome o serviço.
+    O Índice foi o projeto em que mais trabalhei com <strong>Python e Django</strong> no backend. Ao criar os endpoints de catálogo, de cadastro, de listagem e, depois, de rastreamento de eventos, precisei pensar na API como um contrato: quais campos entram, o que volta e, principalmente, como o erro é comunicado a quem consome o serviço.
   </p>
 
   <p align="justify">
-    A decisão de usar <strong>códigos de erro estáveis</strong> na validação do cadastro veio dessa preocupação. Com eles, o frontend consegue apontar o campo exato que precisa de correção sem depender do texto da mensagem, e o contrato documentado passou a ser a referência comum entre as duas camadas.
+    A decisão de usar códigos de erro estáveis na validação do cadastro veio dessa preocupação: com eles, o frontend aponta o campo exato que precisa de correção sem depender do texto da mensagem. No feed de eventos do gestor, segui o mesmo raciocínio e desenhei uma resposta própria, com tipo, situação e descrição legível, em vez de expor a estrutura interna da tabela de auditoria.
   </p>
 
   <p align="justify">
-    Na segunda sprint, o endpoint de rastreamento de ingestão e eventos levou esse raciocínio adiante. Em vez de expor a tabela de auditoria, desenhei uma resposta própria para o gestor, com tipo de evento, situação e descrição legível, de modo que o frontend não precise conhecer a estrutura interna dos registros para montar o feed.
+    Essa experiência mudou a forma como eu desenho um endpoint. Passei a começar pelo que o consumidor precisa receber, e não pelo que o banco já tem, entendendo que <strong>uma API bem desenhada é um contrato que protege cada camada das mudanças da outra</strong>.
   </p>
 
   <p align="justify"><b>Competências desenvolvidas:</b> Python (intermediário) · Django (intermediário) · APIs REST (intermediário) · Documentação de contratos de API (intermediário).</p>
@@ -1417,11 +1404,11 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
   </p>
 
   <p align="justify">
-    Criar índices nas colunas usadas para buscar, filtrar e ordenar me mostrou, na prática, que desempenho é uma decisão de modelagem, e não um ajuste de última hora. O arquivamento lógico, na segunda sprint, reforçou esse cuidado: retirar um documento das buscas sem apagá-lo muda a regra de toda consulta que o sistema faz.
+    Criar índices nas colunas usadas para buscar, filtrar e ordenar foi o primeiro passo. Conforme o projeto avançou, as consultas ficaram mais exigentes: o arquivamento lógico mudou a regra de toda busca, o painel do gestor passou a cruzar revisões, pedidos de acesso e auditoria, e as recomendações e a regra de sigilo acrescentaram novas condições a cada listagem.
   </p>
 
   <p align="justify">
-    O painel do gestor e o feed de atividades exigiram consultas que cruzam revisões, solicitações de acesso e auditoria, sempre restritas à área do gestor. Montar esses filtros compostos no ORM, e verificá-los com uma base de dados realista, me deu mais segurança para escrever consultas que combinam várias tabelas sem perder a legibilidade.
+    Com isso, ganhei segurança para escrever consultas que combinam várias tabelas sem perder a legibilidade e passei a tratar <strong>desempenho como uma decisão de modelagem, e não como um ajuste de última hora</strong>.
   </p>
 
   <p align="justify"><b>Competências desenvolvidas:</b> PostgreSQL (intermediário) · ORM do Django (intermediário) · Paginação e filtros no servidor (intermediário) · Índices (básico/intermediário).</p>
@@ -1438,11 +1425,11 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
   </p>
 
   <p align="justify">
-    Na tela de resultados, manter os filtros na URL e extrair a paginação para um <strong>composable</strong> compartilhado mostrou o valor de reaproveitar lógica entre telas. Passei a enxergar o frontend menos como um conjunto de páginas e mais como um conjunto de comportamentos que podem ser combinados.
+    Na tela de resultados, mantive os filtros na URL e extraí a paginação para um composable compartilhado. No painel do gestor e no modal de avaliação, separei também a busca de dados em composables próprios e passei a tratar os estados de carregamento, de erro e de lista vazia como parte do componente, e não como exceção.
   </p>
 
   <p align="justify">
-    O painel do gestor e o modal de avaliação, na segunda sprint, me levaram a separar a busca de dados em composables próprios e a tratar os estados de carregamento, de erro e de lista vazia como parte do componente, e não como exceção. A tela de perfil, que reflete na hora a alteração dos dados do usuário, consolidou o uso da store como fonte única da sessão.
+    Essa experiência mudou minha forma de enxergar o frontend: <strong>menos como um conjunto de páginas e mais como um conjunto de comportamentos que podem ser combinados e reaproveitados</strong>.
   </p>
 
   <p align="justify"><b>Competências desenvolvidas:</b> Vue.js 3 (intermediário) · TypeScript (intermediário) · Gerenciamento de estado (intermediário) · Composables (intermediário).</p>
@@ -1459,14 +1446,14 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
   </p>
 
   <p align="justify">
-    O registro de auditoria seguiu o mesmo raciocínio. Em um cliente dos setores aeroespacial e de defesa, saber quem criou cada documento e quando faz parte do próprio produto, e isso me fez tratar rastreabilidade como requisito desde o desenho da funcionalidade.
+    Essa regra cresceu junto com o projeto: primeiro o registro de auditoria de cada documento criado, depois o arquivamento e a revogação dos termos, que só se confirma depois que a auditoria é gravada, e por fim os níveis de sigilo e os grupos de acesso. Depois, a preocupação passou a ser também legal: o registro de incidentes e a rotina de backup me fizeram estudar o que a LGPD exige quando dados pessoais são expostos e traduzir essas obrigações em regras do sistema.
   </p>
 
   <p align="justify">
-    Na segunda sprint, o arquivamento lógico e a leitura dos arquivos pelo revisor reforçaram essa ideia: cada nova regra de acesso foi aplicada no servidor e coberta por testes de permissão, e a revogação dos termos só se confirma depois que o registro de auditoria é gravado, para que nenhuma ação sensível fique sem rastro.
+    Em um cliente dos setores aeroespacial e de defesa, saber quem acessou cada documento faz parte do próprio produto. Levo desse projeto o hábito de <strong>tratar segurança, rastreabilidade e proteção de dados como requisitos desde o desenho da funcionalidade</strong>.
   </p>
 
-  <p align="justify"><b>Competências desenvolvidas:</b> Autorização no servidor (intermediário) · Controle de acesso por perfil (básico/intermediário) · Registro de auditoria (básico/intermediário).</p>
+  <p align="justify"><b>Competências desenvolvidas:</b> Autorização no servidor (intermediário) · Controle de acesso por perfil (básico/intermediário) · Registro de auditoria (básico/intermediário) · LGPD e resposta a incidentes (básico/intermediário) · Backup e restauração de dados (básico).</p>
 
   </details>
 
@@ -1480,11 +1467,11 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
   </p>
 
   <p align="justify">
-    O processo da equipe reforçou essa disciplina: branches no padrão Gitflow, mensagens em Conventional Commits e verificações de lint e build a cada pull request. Com o estilo de código resolvido de forma automática, a revisão passou a discutir o comportamento da funcionalidade.
+    O processo da equipe reforçou essa disciplina: branches no padrão Gitflow, mensagens em Conventional Commits e verificações de lint e build a cada pull request. Ao revisar os pull requests dos colegas, passei para o outro lado desse processo, validando localmente a funcionalidade, as migrações e os testes antes de aprovar.
   </p>
 
   <p align="justify">
-    Revisar os pull requests dos colegas, na segunda sprint, me colocou do outro lado desse processo. Passei a validar localmente a funcionalidade, as migrações e os testes antes de aprovar, e a apontar no comentário o arquivo e a linha do ajuste sugerido, o que tornou as revisões mais rápidas e menos sujeitas a interpretação.
+    Com o estilo de código verificado automaticamente, as revisões passaram a discutir o comportamento das funcionalidades. Entendi que <strong>qualidade faz parte do fluxo de entrega, e não é uma etapa separada no fim dele</strong>.
   </p>
 
   <p align="justify"><b>Competências desenvolvidas:</b> Testes automatizados (intermediário) · Vitest (básico/intermediário) · Gitflow e Conventional Commits (intermediário) · Integração contínua (básico/intermediário).</p>
@@ -1503,11 +1490,11 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
   </p>
 
   <p align="justify">
-    Essa experiência reforçou em mim a <strong>visão sistêmica</strong>: uma decisão tomada em uma camada só é boa se fizer sentido para a outra, e antecipar esse efeito evita retrabalho dos dois lados.
+    Mais adiante, o mesmo efeito apareceu em escala maior. Retirar um documento das buscas com o arquivamento lógico alterou a listagem, os detalhes, a fila de revisão e o acesso aos arquivos, e a regra de sigilo precisou valer ao mesmo tempo nas buscas, nas listagens e nas recomendações. Nos dois casos, precisei mapear todos esses pontos antes de mudar a regra.
   </p>
 
   <p align="justify">
-    Na segunda sprint, o arquivamento lógico mostrou o mesmo efeito em escala maior: retirar um documento das buscas alterou a listagem, os detalhes, a fila de revisão e o acesso aos arquivos, e precisei mapear todos esses pontos antes de mudar a regra.
+    Essa experiência reforçou minha <strong>visão sistêmica</strong>: uma decisão tomada em uma camada só é boa se fizer sentido para a outra, e antecipar esse efeito evita retrabalho dos dois lados.
   </p>
 
   </details>
@@ -1522,11 +1509,11 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
   </p>
 
   <p align="justify">
-    Vivenciar isso me ensinou que <strong>comunicar bem uma decisão técnica</strong> faz parte de entregá-la. Um contrato escrito reduziu as dúvidas no dia a dia e permitiu que o trabalho de cada integrante avançasse sem depender de mim.
+    Essa prática se estendeu aos pull requests: descrevi em cada um o que foi feito, como testar e o que o revisor precisava saber, e, ao revisar o trabalho dos colegas, procurei apontar o ponto exato do código e o motivo do ajuste. Escrevi também o plano de resposta a incidentes e o manual de operação, pensados para quem precisaria agir sob pressão.
   </p>
 
   <p align="justify">
-    Essa prática se estendeu aos pull requests: descrevi em cada um o que foi feito, como testar e o que o revisor precisava saber, e, ao revisar o trabalho dos colegas, procurei apontar o ponto exato do código e o motivo do ajuste, para que a conversa fosse objetiva.
+    Vivenciar isso me ensinou que <strong>comunicar bem uma decisão técnica faz parte de entregá-la</strong>: um contrato escrito reduziu as dúvidas no dia a dia e permitiu que o trabalho de cada integrante avançasse sem depender de mim.
   </p>
 
   </details>
@@ -1537,15 +1524,15 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
     <summary>🌱 Adaptação a um novo time</summary>
     <hr>
   <p align="justify">
-    Este foi o primeiro semestre em uma equipe diferente daquela com que desenvolvi os cinco projetos anteriores. Precisei me adaptar a novas convenções de código, a um fluxo de revisão mais rígido e a pessoas com outras formas de trabalhar.
+    Este foi o primeiro semestre em uma equipe diferente daquela com que desenvolvi os cinco projetos anteriores. Precisei me adaptar a novas convenções de código, a um fluxo de revisão mais rígido e a pessoas com outras formas de trabalhar, e, ao montar a base dos dois repositórios logo no início, acabei em uma posição de referência técnica sem conhecer bem o grupo.
   </p>
 
   <p align="justify">
-    Montar a base dos dois repositórios logo no início me colocou em uma posição de referência técnica sem que eu conhecesse bem o grupo. Essa situação me ensinou a <strong>ouvir antes de propor</strong> e a ajustar o meu ritmo ao do time.
+    Com o tempo, a adaptação virou troca: convenções que no início eu apenas seguia, como o padrão das branches e dos commits, passaram a ser algo que eu também ajudava a manter nas revisões, e sugestões dos colegas, como as rotas para listar e restaurar documentos arquivados, entraram nas minhas entregas.
   </p>
 
   <p align="justify">
-    Com o passar das sprints, a adaptação virou troca: convenções que no início eu apenas seguia, como o padrão das branches e dos commits, passaram a ser algo que eu também ajudava a manter nas revisões, e sugestões dos colegas, como as rotas para listar e restaurar documentos arquivados, entraram nas minhas entregas.
+    Essa experiência me ensinou a <strong>ouvir antes de propor</strong> e a ajustar o meu ritmo ao do time, sem deixar de contribuir com o que eu já sabia.
   </p>
 
   </details>
@@ -1556,15 +1543,15 @@ Foi também um primeiro contato com uma prática que se tornou fundamental nos p
     <summary>🌱 Autonomia e responsabilidade pela entrega</summary>
     <hr>
   <p align="justify">
-    Na primeira sprint, assumi frentes inteiras, do endpoint à tela, e isso exigiu que eu mesmo acompanhasse cada uma até o fim: implementar, testar, documentar e conduzir o pull request até a integração.
+    Desde o início, assumi frentes inteiras, do endpoint à tela, e isso exigiu que eu mesmo acompanhasse cada uma até o fim: implementar, testar, documentar e conduzir o pull request até a integração.
+  </p>
+
+  <p align="justify">
+    Mais tarde, isso passou a incluir frentes que atravessavam o trabalho de outros integrantes, como o feed de atividades, que depende dos eventos registrados por vários fluxos, e a resposta a incidentes, que envolvia usuários, documentos e as duas bases de dados. Também precisei resolver os conflitos de integração das minhas branches sem bloquear o restante do time.
   </p>
 
   <p align="justify">
     Com isso, desenvolvi mais <strong>autonomia</strong> para investigar problemas e tomar decisões técnicas, e também mais responsabilidade pelo resultado, porque um atraso na minha parte travaria quem dependia dela.
-  </p>
-
-  <p align="justify">
-    Na segunda sprint, isso incluiu assumir frentes que atravessavam o trabalho de outros integrantes, como o feed de atividades, que depende dos eventos registrados por vários fluxos, e resolver os conflitos de integração das minhas branches sem bloquear o restante do time.
   </p>
 
   </details>
